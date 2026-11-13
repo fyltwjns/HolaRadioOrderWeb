@@ -1,0 +1,28 @@
+{
+  "name": "hola-radio-order-web",
+  "version": "1.0.0",
+  "description": "Nền tảng web gửi tâm thư tri ân Thầy Cô ngày 20/11 và order bài hát cho Ban nhạc CLB Đa Nghệ Đoàn - KTX B-C",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node tests/unit_test.js"
+  },
+  "keywords": [
+    "hola-radio",
+    "20-11",
+    "tri-an-thay-co",
+    "song-order",
+    "music-request",
+    "nodejs",
+    "express"
+  ],
+  "author": "CLB Nghệ thuật Đa Nghệ Đoàn - KTX B-C",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  }
+}

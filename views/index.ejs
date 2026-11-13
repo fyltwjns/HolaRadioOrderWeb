@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <meta name="description" content="Hòm thư online gửi tâm thư tri ân Thầy Cô ngày 20/11 và order bài hát cho Ban nhạc CLB Đa Nghệ Đoàn - KTX B-C">
+    <link rel="icon" type="image/png" href="/images/logo-dnd.png">
+    
+    <!-- Google Fonts: Lora (Nostalgic Literary Serif) & Be Vietnam Pro (Clean Vietnamese Modern Sans) & Caveat (Handwritten) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Caveat:wght@600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <%- include('partials/header') %>
+
+    <!-- Hero Section (Chỉ chứa ảnh Heropage.png nguyên bản, sạch sẽ, không đè nội dung) -->
+    <%- include('partials/hero') %>
+
+    <main class="main-content">
+        <!-- Thông tin đêm nhạc & highlights -->
+        <%- include('partials/eventInfo') %>
+
+        <!-- Form gửi tâm thư & order bài hát -->
+        <%- include('partials/form') %>
+    </main>
+
+    <!-- Footer -->
+    <%- include('partials/footer') %>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <!-- Client JS -->
+    <script src="/js/main.js"></script>
+</body>
+</html>

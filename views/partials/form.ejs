@@ -1,0 +1,265 @@
+<section class="order-form-section" id="order-form">
+    <div class="container form-container">
+        <div class="form-header">
+            <span class="form-badge"><img src="/images/logo-dnd.png" alt="Logo DnD" class="badge-dnd-logo"> HOLA RADIO</span>
+            <h2 class="form-title">Gửi Tâm Thư & Order Bài Hát</h2>
+            <p class="form-subtitle">Hãy để Hola Radio và Ban nhạc trở thành cầu nối gửi gắm những lời tri ân sâu sắc nhất tới thầy cô nhân ngày 20/11.</p>
+        </div>
+
+        <% if (locals.errors && errors.length > 0) { %>
+            <div class="alert-box alert-error">
+                <div class="alert-icon">⚠️</div>
+                <div class="alert-content">
+                    <h4>Vui lòng kiểm tra lại thông tin:</h4>
+                    <ul>
+                        <% errors.forEach(function(error) { %>
+                            <li><%= error %></li>
+                        <% }); %>
+                    </ul>
+                </div>
+            </div>
+        <% } %>
+
+        <form action="/submit" method="POST" id="radioOrderForm" class="styled-form" novalidate>
+            
+            <!-- PHẦN 1: THÔNG TIN NGƯỜI GỬI -->
+            <div class="form-card">
+                <div class="form-card-header">
+                    <span class="card-step-num">1</span>
+                    <div>
+                        <h3 class="card-title">Thông Tin Người Gửi</h3>
+                        <p class="card-desc">Bạn hoàn toàn có thể chọn gửi ẩn danh để thoải mái bộc bạch cảm xúc.</p>
+                    </div>
+                </div>
+
+                <div class="form-card-body">
+                    <!-- Toggle Ẩn danh -->
+                    <div class="anonymous-toggle-box">
+                        <label class="custom-checkbox-container" for="isAnonymous">
+                            <input 
+                                type="checkbox" 
+                                id="isAnonymous" 
+                                name="isAnonymous" 
+                                value="true"
+                                <%= (locals.formData && formData.isAnonymous) ? 'checked' : '' %>
+                            />
+                            <span class="checkmark"></span>
+                            <span class="checkbox-label-text">
+                                <strong>Gửi ẩn danh</strong> (Tên người gửi sẽ được hiển thị là <em>"Một bạn sinh viên giấu tên"</em>)
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="grid-2-cols" id="senderIdentityFields">
+                        <div class="form-group" id="senderNameGroup">
+                            <label for="senderName" class="form-label">Họ và tên của bạn <span class="required-star">*</span></label>
+                            <input 
+                                type="text" 
+                                id="senderName" 
+                                name="senderName" 
+                                class="form-input" 
+                                placeholder="Ví dụ: Nguyễn Văn An"
+                                value="<%= (locals.formData && formData.senderName) ? formData.senderName : '' %>"
+                            />
+                            <span class="input-hint">Sẽ được MC xướng tên khi đọc thư và giới thiệu bài hát.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="senderClass" class="form-label">Phòng KTX / Lớp / Khoa</label>
+                            <input 
+                                type="text" 
+                                id="senderClass" 
+                                name="senderClass" 
+                                class="form-input" 
+                                placeholder="Ví dụ: Phòng 405 KTX B / K19 CNTT"
+                                value="<%= (locals.formData && formData.senderClass) ? formData.senderClass : '' %>"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label for="senderContact" class="form-label">Số điện thoại hoặc Email liên hệ <span class="optional-tag">(Không bắt buộc)</span></label>
+                        <input 
+                            type="text" 
+                            id="senderContact" 
+                            name="senderContact" 
+                            class="form-input" 
+                            placeholder="Để BTC liên hệ tặng quà mini game hoặc finger food (Bảo mật 100%)"
+                            value="<%= (locals.formData && formData.senderContact) ? formData.senderContact : '' %>"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHẦN 2: TÂM THƯ GỬI TỚI THẦY CÔ NGÀY 20/11 -->
+            <div class="form-card">
+                <div class="form-card-header">
+                    <span class="card-step-num">2</span>
+                    <div>
+                        <h3 class="card-title">Tâm Thư Gửi Tới Thầy Cô 20/11</h3>
+                        <p class="card-desc">Những lời chúc, kỷ niệm đáng nhớ hoặc lời cảm ơn chân thành từ đáy lòng bạn.</p>
+                    </div>
+                </div>
+
+                <div class="form-card-body">
+                    <div class="grid-2-cols">
+                        <div class="form-group">
+                            <label for="recipientTeacher" class="form-label">Kính gửi Thầy/Cô <span class="required-star">*</span></label>
+                            <input 
+                                type="text" 
+                                id="recipientTeacher" 
+                                name="recipientTeacher" 
+                                class="form-input" 
+                                required
+                                placeholder="Ví dụ: Cô Nguyễn Minh Huệ, Thầy Nam, hay Toàn thể Thầy Cô..."
+                                value="<%= (locals.formData && formData.recipientTeacher) ? formData.recipientTeacher : '' %>"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="letterTitle" class="form-label">Tiêu đề bức thư <span class="optional-tag">(Tùy chọn)</span></label>
+                            <input 
+                                type="text" 
+                                id="letterTitle" 
+                                name="letterTitle" 
+                                class="form-input" 
+                                placeholder="Ví dụ: Lời cảm ơn từ một sinh viên xa nhà"
+                                value="<%= (locals.formData && formData.letterTitle) ? formData.letterTitle : '' %>"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <div class="label-with-counter">
+                            <label for="letterContent" class="form-label">Nội dung bức tâm thư <span class="required-star">*</span></label>
+                            <span class="char-counter"><span id="charCount">0</span> ký tự</span>
+                        </div>
+                        <textarea 
+                            id="letterContent" 
+                            name="letterContent" 
+                            rows="6" 
+                            class="form-textarea" 
+                            required
+                            placeholder="Chia sẻ những kỷ niệm xúc động, lời tri ân sâu sắc hoặc lời chúc ý nghĩa nhất mà bạn muốn gửi tới thầy cô nhân ngày Nhà giáo Việt Nam 20/11..."
+                        ><%= (locals.formData && formData.letterContent) ? formData.letterContent : '' %></textarea>
+                    </div>
+
+                    <!-- Tùy chọn đọc thư trên sân khấu -->
+                    <div class="broadcast-checkbox-box mt-3">
+                        <label class="custom-checkbox-container" for="allowBroadcast">
+                            <input 
+                                type="checkbox" 
+                                id="allowBroadcast" 
+                                name="allowBroadcast" 
+                                value="true" 
+                                checked
+                            />
+                            <span class="checkmark"></span>
+                            <span class="checkbox-label-text">
+                                <strong>Đồng ý để MC đọc bức thư này trên sân khấu KTX B-C</strong> trong đêm nhạc (Sẽ tạo bất ngờ cho thầy cô).
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHẦN 3: ORDER BÀI HÁT CHO BAN NHẠC -->
+            <div class="form-card">
+                <div class="form-card-header">
+                    <span class="card-step-num">3</span>
+                    <div>
+                        <h3 class="card-title">Order Bài Hát Cho Ban Nhạc Của Câu Lạc Bộ Nghệ Thuật</h3>
+                        <p class="card-desc">Giai điệu bạn muốn gửi gắm theo tâm thư để ban nhạc thể hiện trong đêm nhạc.</p>
+                    </div>
+                </div>
+
+                <div class="form-card-body">
+                    <!-- Gợi ý chọn nhanh các ca khúc 20/11 quen thuộc -->
+                    <div class="song-quick-picks">
+                        <span class="quick-pick-title">💡 Gợi ý bài hát 20/11 & tuổi học trò (Bấm để điền nhanh):</span>
+                        <div class="song-chips-wrap">
+                            <% if (locals.popularSongs && popularSongs.length > 0) { %>
+                                <% popularSongs.forEach(function(song) { %>
+                                    <button 
+                                        type="button" 
+                                        class="song-chip" 
+                                        data-title="<%= song.title %>" 
+                                        data-artist="<%= song.artist %>"
+                                        title="<%= song.tag %>"
+                                    >
+                                        <span class="chip-icon">🎵</span>
+                                        <span class="chip-title"><%= song.title %></span>
+                                        <span class="chip-artist">- <%= song.artist %></span>
+                                    </button>
+                                <% }); %>
+                            <% } %>
+                        </div>
+                    </div>
+
+                    <div class="grid-2-cols mt-3">
+                        <div class="form-group">
+                            <label for="songTitle" class="form-label">Tên bài hát bạn muốn order <span class="required-star">*</span></label>
+                            <input 
+                                type="text" 
+                                id="songTitle" 
+                                name="songTitle" 
+                                class="form-input" 
+                                required
+                                placeholder="Ví dụ: Mong Ước Kỷ Niệm Xưa, Người Thầy..."
+                                value="<%= (locals.formData && formData.songTitle) ? formData.songTitle : '' %>"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="songArtist" class="form-label">Ca sĩ / Nghệ sĩ gốc thể hiện</label>
+                            <input 
+                                type="text" 
+                                id="songArtist" 
+                                name="songArtist" 
+                                class="form-input" 
+                                placeholder="Ví dụ: Tam ca 3A, Cẩm Ly..."
+                                value="<%= (locals.formData && formData.songArtist) ? formData.songArtist : '' %>"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label for="songMeaning" class="form-label">Ý nghĩa bài hát / Vì sao bạn chọn ca khúc này?</label>
+                        <input 
+                            type="text" 
+                            id="songMeaning" 
+                            name="songMeaning" 
+                            class="form-input" 
+                            placeholder="Ví dụ: Bài hát này nhắc em nhớ về những tiết học ấm áp của cô..."
+                            value="<%= (locals.formData && formData.songMeaning) ? formData.songMeaning : '' %>"
+                        />
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label for="bandNote" class="form-label">Lời nhắn riêng gửi Ban nhạc của Câu lạc bộ Nghệ thuật</label>
+                        <input 
+                            type="text" 
+                            id="bandNote" 
+                            name="bandNote" 
+                            class="form-input" 
+                            placeholder="Ví dụ: Mong ban nhạc chơi acoustic du dương, điệp khúc mời mọi người cùng vỗ tay nhé!"
+                            value="<%= (locals.formData && formData.bandNote) ? formData.bandNote : '' %>"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút gửi form -->
+            <div class="form-actions-wrap">
+                <button type="submit" id="submitBtn" class="btn-primary-glow">
+                    <span class="btn-icon">💌</span>
+                    <span class="btn-text">Gửi Tâm Thư & Order Bài Hát Ngay</span>
+                    <span class="btn-spinner" style="display:none;">⏳</span>
+                </button>
+                <p class="form-privacy-note">
+                    🔒 Thông tin của bạn được lưu trữ an toàn và chỉ phục vụ cho đêm giao lưu âm nhạc Hola Radio 20/11.
+                </p>
+            </div>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <link rel="icon" type="image/png" href="/images/logo-dnd.png">
+    <!-- Google Fonts: Lora & Be Vietnam Pro & Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Caveat:wght@600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page-thank-you">
+    <%- include('partials/header') %>
+
+    <main class="container thank-you-container">
+        <div class="thank-you-card">
+            <div class="thank-you-header">
+                <div class="success-icon-badge">✨💌✨</div>
+                <h1 class="thank-you-title">Gửi Tâm Thư & Order Thành Công!</h1>
+                <p class="thank-you-subtitle">
+                    Lời chúc và bài hát của bạn đã được chuyển đến hòm thư Hola Radio và Ban nhạc <strong>CLB Đa Nghệ Đoàn</strong>.
+                </p>
+            </div>
+
+            <% if (order) { %>
+                <div class="submitted-summary-box">
+                    <h3 class="summary-box-title">📋 Thông tin bạn vừa gửi:</h3>
+                    
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span class="summary-label">Người gửi:</span>
+                            <span class="summary-val"><%= order.senderName %> <%= order.senderClass ? `(${order.senderClass})` : '' %></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Thầy/Cô nhận:</span>
+                            <span class="summary-val highlight"><%= order.recipientTeacher %></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Bài hát đã order:</span>
+                            <span class="summary-val song-name">🎵 <%= order.songTitle %> <%= order.songArtist ? `(${order.songArtist})` : '' %></span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Quyền đọc thư:</span>
+                            <span class="summary-val"><%= order.allowBroadcast ? '✅ Đồng ý để MC đọc trên sân khấu' : '🔒 Giữ bí mật' %></span>
+                        </div>
+                    </div>
+
+                    <div class="summary-letter-preview">
+                        <span class="preview-label">Trích đoạn tâm thư:</span>
+                        <blockquote class="preview-quote">
+                            "<%= order.letterContent %>"
+                        </blockquote>
+                    </div>
+                </div>
+            <% } %>
+
+            <!-- Lời nhắc về đêm nhạc theo kịch bản -->
+            <div class="event-reminder-box">
+                <div class="reminder-icon">🎂</div>
+                <div class="reminder-text">
+                    <h4>Hẹn gặp bạn lúc 18h50 - Ngày 20/11 tại Sân KTX B - C!</h4>
+                    <p>
+                        Đừng quên ghé qua <strong>quầy Finger Food</strong> (bên phải sân khấu) để thưởng thức bánh ngọt và nước uống miễn phí, đồng thời chuẩn bị sẵn sàng cho <strong>khoảnh khắc biển đèn Flash</strong> hòa ca bài hát <em>"Mong Ước Kỷ Niệm Xưa"</em> nhé!
+                    </p>
+                </div>
+            </div>
+
+            <div class="thank-you-actions">
+                <a href="/" class="btn-primary-glow">Về Trang Chủ</a>
+                <a href="/#order-form" class="btn-secondary-outline">Gửi Thêm Bài Hát Khác</a>
+            </div>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>
