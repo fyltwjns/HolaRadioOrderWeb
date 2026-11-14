@@ -17,7 +17,12 @@
     <main class="container thank-you-container">
         <div class="thank-you-card">
             <div class="thank-you-header">
-                <div class="success-icon-badge">✨💌✨</div>
+                <div class="success-badge-wrap" aria-hidden="true">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
                 <h1 class="thank-you-title">Gửi Tâm Thư & Order Thành Công!</h1>
                 <p class="thank-you-subtitle">
                     Lời chúc và bài hát của bạn đã được chuyển đến hòm thư Hola Radio và Ban nhạc <strong>CLB Đa Nghệ Đoàn</strong>.
@@ -26,7 +31,7 @@
 
             <% if (order) { %>
                 <div class="submitted-summary-box">
-                    <h3 class="summary-box-title">📋 Thông tin bạn vừa gửi:</h3>
+                    <h3 class="summary-box-title">Thông tin bạn vừa gửi</h3>
                     
                     <div class="summary-grid">
                         <div class="summary-item">
@@ -39,11 +44,11 @@
                         </div>
                         <div class="summary-item">
                             <span class="summary-label">Bài hát đã order:</span>
-                            <span class="summary-val song-name">🎵 <%= order.songTitle %> <%= order.songArtist ? `(${order.songArtist})` : '' %></span>
+                            <span class="summary-val song-name"><%= order.songTitle %> <%= order.songArtist ? `(${order.songArtist})` : '' %></span>
                         </div>
                         <div class="summary-item">
                             <span class="summary-label">Quyền đọc thư:</span>
-                            <span class="summary-val"><%= order.allowBroadcast ? '✅ Đồng ý để MC đọc trên sân khấu' : '🔒 Giữ bí mật' %></span>
+                            <span class="summary-val"><%= order.allowBroadcast ? 'Đồng ý để MC đọc trên sân khấu' : 'Giữ riêng tư' %></span>
                         </div>
                     </div>
 
@@ -58,7 +63,12 @@
 
             <!-- Lời nhắc về đêm nhạc theo kịch bản -->
             <div class="event-reminder-box">
-                <div class="reminder-icon">🎂</div>
+                <div class="reminder-icon-wrap" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
                 <div class="reminder-text">
                     <h4>Hẹn gặp bạn lúc 19h00 - Ngày 17/11 tại Sân KTX B - C, Hòa Lạc!</h4>
                     <p>
