@@ -1,6 +1,6 @@
 # KỊCH BẢN CHƯƠNG TRÌNH GIAO LƯU ÂM NHẠC HOLA RADIO - TRI ÂN THẦY CÔ
-**Thời gian diễn ra:** 18h50 - 21h30 | Ngày 20/11
-**Địa điểm:** Sân Ký túc xá B - C
+**Thời gian diễn ra:** 19h00 - 21h30 | Ngày 17/11/2026
+**Địa điểm:** Sân Ký túc xá B - C, Hòa Lạc
 **Đơn vị tổ chức:** CLB Nghệ thuật Đa Nghệ Đoàn - CLB Âm nhạc KTX B-C
 **Đối tượng tham dự:** Quý thầy cô giáo, Ban Quản lý KTX B-C (Cô Nguyễn Minh Huệ), cán bộ, người lao động và đông đảo sinh viên nội trú KTX B-C, KTX QG-HN04.
 

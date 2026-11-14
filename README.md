@@ -1,6 +1,6 @@
 # 📻 Hola Radio 20/11 - Tri Ân Thầy Cô & Order Ca Khúc Cho Ban Nhạc
 
-> **Dự án web phục vụ sự kiện:** Đêm nhạc Giao lưu Âm nhạc & Hòm Thư Tri Ân ngày Nhà giáo Việt Nam 20/11 tại Ký túc xá B - C.  
+> **Dự án web phục vụ sự kiện:** Đêm nhạc Giao lưu Âm nhạc & Hòm Thư Tri Ân ngày Nhà giáo Việt Nam 20/11 (Diễn ra vào ngày 17/11/2026 tại Sân Ký túc xá B - C, Hòa Lạc).  
 > **Đơn vị tổ chức & biểu diễn:** CLB Nghệ thuật Đa Nghệ Đoàn - CLB Âm nhạc KTX B - C.
 
 ---
@@ -9,7 +9,7 @@
 
 Nền tảng được xây dựng với mục tiêu:
 1. **Hòm thư online tri ân:** Cho phép các bạn sinh viên nội trú KTX và người tham gia gửi gắm những bức tâm thư, lời chúc mừng, kỷ niệm xúc động tới các Thầy Cô giáo và Cán bộ Nhà trường (có chế độ **Gửi ẩn danh** hoặc **Hiện tên**).
-2. **Order bài hát cho Ban nhạc:** Người gửi có thể chọn các ca khúc tri ân hoặc bài hát thanh xuân, kèm theo lời nhắn gửi riêng cho Ban nhạc của Câu lạc bộ Nghệ thuật để ban nhạc chuẩn bị phối khí và biểu diễn trực tiếp trên sân khấu đêm 20/11.
+2. **Order bài hát cho Ban nhạc:** Người gửi có thể chọn các ca khúc tri ân hoặc bài hát thanh xuân, kèm theo lời nhắn gửi riêng cho Ban nhạc của Câu lạc bộ Nghệ thuật để ban nhạc chuẩn bị phối khí và biểu diễn trực tiếp trên sân khấu đêm 17/11.
 3. **Hero Section chuẩn mực:** Giữ nguyên vẹn tác phẩm đồ họa `Heropage.png` sắc nét, không bị đè che bởi bất kỳ văn bản hay nút bấm nào, mang lại giao diện tinh tế và chuẩn sự kiện.
 4. **Bảng điều khiển cho MC & Ban Tổ Chức (Admin Dashboard):** Giúp MC theo dõi danh sách thư theo thời gian thực, đánh dấu các bài hát được chọn biểu diễn, in thẻ kịch bản dẫn chương trình và xuất file Excel/CSV tiếng Việt có dấu.
 
