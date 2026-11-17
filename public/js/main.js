@@ -131,9 +131,74 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Order form validation
+    // Helper function for safe AJAX form submission with native fallback
+    function handleFormSubmitWithAjax(formElement, submitButton, loadingText, onValidation) {
+        if (!formElement) return;
+
+        formElement.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Run validation
+            const validation = onValidation();
+            if (validation.hasError) {
+                showToast(validation.errorMsg, 'error');
+                return;
+            }
+
+            // Visual feedback: Spinner & loading text, use pointerEvents instead of disabled to avoid browser abort
+            const btnText = submitButton ? submitButton.querySelector('.btn-text') : null;
+            const btnSpinner = submitButton ? submitButton.querySelector('.btn-spinner') : null;
+            const originalText = btnText ? btnText.textContent : '';
+
+            if (btnText) btnText.textContent = loadingText;
+            if (btnSpinner) btnSpinner.style.display = 'inline-block';
+            if (submitButton) {
+                submitButton.style.pointerEvents = 'none';
+                submitButton.style.opacity = '0.75';
+            }
+
+            try {
+                const formData = new FormData(formElement);
+                const urlParams = new URLSearchParams(formData);
+
+                const response = await fetch(formElement.action, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: urlParams.toString()
+                });
+
+                const result = await response.json().catch(() => null);
+
+                if (response.ok && result && result.success) {
+                    showToast(result.message || 'Thành công!', 'info');
+                    window.location.href = result.redirectUrl || '/thank-you';
+                } else {
+                    const errorMsg = (result && result.errors && result.errors.length)
+                        ? result.errors[0]
+                        : 'Đã có lỗi xảy ra khi gửi. Vui lòng thử lại.';
+                    showToast(errorMsg, 'error');
+
+                    // Reset button
+                    if (btnText) btnText.textContent = originalText;
+                    if (btnSpinner) btnSpinner.style.display = 'none';
+                    if (submitButton) {
+                        submitButton.style.pointerEvents = 'auto';
+                        submitButton.style.opacity = '1';
+                    }
+                }
+            } catch (err) {
+                console.warn('AJAX submit fallback to native submit:', err);
+                formElement.submit();
+            }
+        });
+    }
+
+    // Order form validation & submit
     if (orderForm) {
-        orderForm.addEventListener('submit', (e) => {
+        handleFormSubmitWithAjax(orderForm, submitBtn, 'Đang gửi tâm thư đến Hola Radio...', () => {
             let hasError = false;
             let errorMsg = '';
 
@@ -166,20 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 songTitleInput.focus();
             }
 
-            if (hasError) {
-                e.preventDefault();
-                showToast(errorMsg, 'error');
-                return;
-            }
-
-            if (submitBtn) {
-                const btnText = submitBtn.querySelector('.btn-text');
-                const btnSpinner = submitBtn.querySelector('.btn-spinner');
-                if (btnText) btnText.textContent = 'Đang gửi tâm thư đến Hola Radio...';
-                if (btnSpinner) btnSpinner.style.display = 'inline-block';
-                submitBtn.disabled = true;
-                submitBtn.style.opacity = '0.75';
-            }
+            return { hasError, errorMsg };
         });
     }
 
@@ -193,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const perfSongTitleInput = document.getElementById('perfSongTitle');
 
     if (performanceForm) {
-        performanceForm.addEventListener('submit', (e) => {
+        handleFormSubmitWithAjax(performanceForm, perfSubmitBtn, 'Đang gửi đăng ký tiết mục...', () => {
             let hasError = false;
             let errorMsg = '';
 
@@ -218,20 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 perfSongTitleInput?.focus();
             }
 
-            if (hasError) {
-                e.preventDefault();
-                showToast(errorMsg, 'error');
-                return;
-            }
-
-            if (perfSubmitBtn) {
-                const btnText = perfSubmitBtn.querySelector('.btn-text');
-                const btnSpinner = perfSubmitBtn.querySelector('.btn-spinner');
-                if (btnText) btnText.textContent = 'Đang gửi đăng ký tiết mục...';
-                if (btnSpinner) btnSpinner.style.display = 'inline-block';
-                perfSubmitBtn.disabled = true;
-                perfSubmitBtn.style.opacity = '0.75';
-            }
+            return { hasError, errorMsg };
         });
     }
 
