@@ -1,7 +1,9 @@
-const app = require('../src/app');
 const storageService = require('../src/services/storageService');
+const performanceStorageService = require('../src/services/performanceStorageService');
 const OrderModel = require('../src/models/orderModel');
-const http = require('http');
+const PerformanceModel = require('../src/models/performanceModel');
+const orderController = require('../src/controllers/orderController');
+const adminController = require('../src/controllers/adminController');
 
 async function runTests() {
     console.log('Testing Hola Radio Platform Modules...');
@@ -30,38 +32,80 @@ async function runTests() {
     console.log('Invalid order caught errors count:', invalidRes.errors.length);
     if (invalidRes.isValid) throw new Error('Invalid order should fail');
 
-    // 2. Test StorageService
-    console.log('\n[2] Testing StorageService:');
+    // 2. Test PerformanceModel validation
+    console.log('\n[2] Testing PerformanceModel validation:');
+    const validPerf = new PerformanceModel({
+        performerName: 'Ban nhạc Tầng 3 KTX B',
+        performerClass: 'KTX B',
+        performerContact: '0987654321',
+        songTitle: 'Cây Đàn Sinh Viên',
+        performanceType: 'acoustic'
+    });
+    const validPerfRes = validPerf.validate();
+    console.log('Valid performance is valid:', validPerfRes.isValid);
+    if (!validPerfRes.isValid) throw new Error('Valid performance failed validation');
+
+    const invalidPerf = new PerformanceModel({
+        performerName: '',
+        performerContact: '',
+        songTitle: ''
+    });
+    const invalidPerfRes = invalidPerf.validate();
+    console.log('Invalid performance caught errors count:', invalidPerfRes.errors.length);
+    if (invalidPerfRes.isValid) throw new Error('Invalid performance should fail');
+
+    // 3. Test StorageService for Orders
+    console.log('\n[3] Testing StorageService (Orders):');
     const orders = await storageService.getAllOrders();
     console.log('Initial orders count:', orders.length);
     const stats = await storageService.getStatistics();
-    console.log('Stats:', stats);
+    console.log('Order Stats:', stats.total);
 
-    // Add new order
-    const saved = await storageService.addOrder({
+    const savedOrder = await storageService.addOrder({
         isAnonymous: true,
         recipientTeacher: 'Thầy Dũng',
         letterContent: 'Cảm ơn thầy vì những bài học quý giá trên giảng đường!',
         songTitle: 'Người Thầy'
     });
-    console.log('Saved order ID:', saved.id);
+    console.log('Saved order ID:', savedOrder.id);
 
-    // Update order
-    const updated = await storageService.updateOrder(saved.id, { status: 'selected', notes: 'Chọn đọc phần 2' });
-    console.log('Updated order status:', updated.status, 'notes:', updated.notes);
+    const updatedOrder = await storageService.updateOrder(savedOrder.id, { status: 'selected', notes: 'Chọn đọc phần 2' });
+    console.log('Updated order status:', updatedOrder.status);
 
-    // Delete test order to keep storage clean
-    await storageService.deleteOrder(saved.id);
+    await storageService.deleteOrder(savedOrder.id);
     console.log('Deleted test order cleanly.');
 
-    // 3. Test Express app rendering
-    console.log('\n[3] Testing Express rendering:');
-    const orderController = require('../src/controllers/orderController');
-    const adminController = require('../src/controllers/adminController');
+    // 4. Test PerformanceStorageService
+    console.log('\n[4] Testing PerformanceStorageService:');
+    const performances = await performanceStorageService.getAllPerformances();
+    console.log('Initial performances count:', performances.length);
+    const perfStats = await performanceStorageService.getStatistics();
+    console.log('Perf Stats:', perfStats.total);
 
+    const savedPerf = await performanceStorageService.addPerformance({
+        performerName: 'Nguyễn Văn Test',
+        performerClass: 'P204 KTX B',
+        performerContact: '0912345678',
+        songTitle: 'Bài Học Đầu Tiên',
+        performanceType: 'beat',
+        techRequest: '1 Micro'
+    });
+    console.log('Saved performance ID:', savedPerf.id);
+
+    const updatedPerf = await performanceStorageService.updatePerformance(savedPerf.id, {
+        status: 'approved',
+        scheduledTime: '20h15'
+    });
+    console.log('Updated performance status:', updatedPerf.status, 'scheduledTime:', updatedPerf.scheduledTime);
+
+    await performanceStorageService.deletePerformance(savedPerf.id);
+    console.log('Deleted test performance cleanly.');
+
+    // 5. Test Express controllers rendering
+    console.log('\n[5] Testing Controller rendering:');
     let renderedIndex = false;
     await orderController.renderIndex(
-        { path: '/' },
+        { query: { tab: 'order' } },
         {
             render: (view, data) => {
                 console.log(`Successfully rendered Index view: "${view}"`);
@@ -69,34 +113,60 @@ async function runTests() {
                 console.log(`Popular songs count: ${data.popularSongs.length}`);
                 renderedIndex = true;
             },
-            status: () => this
+            status: () => ({ send: () => {} })
         }
     );
 
-    let renderedAdmin = false;
+    let renderedAdminOrders = false;
     await adminController.renderAdmin(
-        { query: { status: 'all' } },
+        { query: { tab: 'orders', status: 'all' } },
         {
             render: (view, data) => {
-                console.log(`Successfully rendered Admin view: "${view}"`);
+                console.log(`Successfully rendered Admin orders view: "${view}"`);
                 console.log(`Total orders listed: ${data.orders.length}`);
-                renderedAdmin = true;
+                renderedAdminOrders = true;
             },
-            status: () => this
+            status: () => ({ send: () => {} })
         }
     );
 
-    // 4. Test CSV Export
-    console.log('\n[4] Testing CSV Export:');
-    let csvData = '';
+    let renderedAdminPerfs = false;
+    await adminController.renderAdmin(
+        { query: { tab: 'performances', status: 'all' } },
+        {
+            render: (view, data) => {
+                console.log(`Successfully rendered Admin perfs view: "${view}"`);
+                console.log(`Total performances listed: ${data.performances.length}`);
+                renderedAdminPerfs = true;
+            },
+            status: () => ({ send: () => {} })
+        }
+    );
+
+    // 6. Test CSV Exports
+    console.log('\n[6] Testing CSV Exports:');
+    let orderCsvData = '';
     await adminController.exportCSV(
         {},
         {
             setHeader: (name, val) => console.log(`Header set: ${name} = ${val}`),
             send: (content) => {
-                csvData = content;
-                console.log('CSV length:', content.length, 'bytes');
-                console.log('Starts with UTF-8 BOM:', content.charCodeAt(0) === 0xFEFF);
+                orderCsvData = content;
+                console.log('Orders CSV length:', content.length, 'bytes');
+                console.log('Orders CSV UTF-8 BOM:', content.charCodeAt(0) === 0xFEFF);
+            }
+        }
+    );
+
+    let perfCsvData = '';
+    await adminController.exportPerformancesCSV(
+        {},
+        {
+            setHeader: (name, val) => console.log(`Header set: ${name} = ${val}`),
+            send: (content) => {
+                perfCsvData = content;
+                console.log('Performances CSV length:', content.length, 'bytes');
+                console.log('Performances CSV UTF-8 BOM:', content.charCodeAt(0) === 0xFEFF);
             }
         }
     );

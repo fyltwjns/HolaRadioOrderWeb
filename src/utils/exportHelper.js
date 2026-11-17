@@ -51,6 +51,49 @@ function exportOrdersToCSV(orders) {
     return '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
 }
 
+function exportPerformancesToCSV(performances) {
+    const headers = [
+        'Mã đăng ký',
+        'Thời gian gửi',
+        'Người / Nhóm biểu diễn',
+        'Phòng KTX / Lớp',
+        'SĐT / Zalo',
+        'Số lượng thành viên',
+        'Tên bài hát',
+        'Nghệ sĩ gốc',
+        'Hình thức biểu diễn',
+        'Nhu cầu hỗ trợ',
+        'Yêu cầu kỹ thuật / âm thanh',
+        'Link beat / Demo',
+        'Lời nhắn cho BTC',
+        'Trạng thái',
+        'Khung giờ dự kiến',
+        'Ghi chú BTC'
+    ];
+
+    const rows = performances.map(p => [
+        escapeCSV(p.id),
+        escapeCSV(p.createdAt),
+        escapeCSV(p.performerName),
+        escapeCSV(p.performerClass),
+        escapeCSV(p.performerContact),
+        escapeCSV(p.memberCount),
+        escapeCSV(p.songTitle),
+        escapeCSV(p.songArtist),
+        escapeCSV(p.performanceType),
+        escapeCSV(p.supportNeed),
+        escapeCSV(p.techRequest),
+        escapeCSV(p.sampleLink),
+        escapeCSV(p.note),
+        escapeCSV(p.status),
+        escapeCSV(p.scheduledTime),
+        escapeCSV(p.adminNotes)
+    ].join(','));
+
+    return '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
+}
+
 module.exports = {
-    exportOrdersToCSV
+    exportOrdersToCSV,
+    exportPerformancesToCSV
 };

@@ -15,215 +15,463 @@
     <header class="admin-header">
         <div class="header-container">
             <div class="admin-brand">
-                <a href="/" class="admin-back-link">← Về Web</a>
-                <span class="admin-title">🎙️ BAN TỔ CHỨC & MC DASHBOARD</span>
-                <span class="admin-event-badge">Hola Radio • 20/11</span>
+                <a href="/" class="admin-back-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
+                    </svg>
+                    <span>Về Web</span>
+                </a>
+                <span class="admin-title">BẢNG ĐIỀU HÀNH BAN TỔ CHỨC & MC</span>
+                <span class="admin-event-badge">Hola Radio • 17/11</span>
             </div>
             <div class="admin-actions-bar">
-                <button onclick="window.print()" class="btn-sm btn-outline">🖨️ In Thẻ Kịch Bản Cho MC</button>
-                <a href="/admin/export/csv" class="btn-sm btn-accent">📥 Xuất File Excel / CSV</a>
+                <button type="button" onclick="window.print()" class="btn-sm btn-outline">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9"/>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                        <rect width="12" height="8" x="6" y="14"/>
+                    </svg>
+                    <span>In Thẻ Kịch Bản Cho MC</span>
+                </button>
+                <% if (activeTab === 'performances') { %>
+                    <a href="/admin/export/performances-csv" class="btn-sm btn-accent">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <span>Xuất CSV Tiết Mục Giao Lưu</span>
+                    </a>
+                <% } else { %>
+                    <a href="/admin/export/csv" class="btn-sm btn-accent">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        <span>Xuất CSV Tâm Thư & Order</span>
+                    </a>
+                <% } %>
             </div>
         </div>
     </header>
 
     <main class="container admin-main">
-        <!-- Stats summary cards -->
-        <div class="admin-stats-grid">
-            <div class="admin-stat-card">
-                <span class="stat-title">Tổng số đơn gửi về</span>
-                <span class="stat-val"><%= stats.total %></span>
-                <span class="stat-sub">Bao gồm thư & order</span>
-            </div>
-            <div class="admin-stat-card border-warning">
-                <span class="stat-title">Chờ duyệt / Xem xét</span>
-                <span class="stat-val text-warning"><%= stats.pending %></span>
-                <span class="stat-sub">Chưa gán kịch bản</span>
-            </div>
-            <div class="admin-stat-card border-success">
-                <span class="stat-title">Đã chọn cho Ban nhạc</span>
-                <span class="stat-val text-success"><%= stats.selected %></span>
-                <span class="stat-sub">Sẵn sàng biểu diễn</span>
-            </div>
-            <div class="admin-stat-card border-purple">
-                <span class="stat-title">Được phép đọc trên sân khấu</span>
-                <span class="stat-val text-purple"><%= stats.broadcastable %></span>
-                <span class="stat-sub">Sinh viên đồng ý công khai</span>
-            </div>
+        <!-- Top Section Mode Switcher -->
+        <div class="admin-tab-nav">
+            <a href="/admin?tab=orders" class="admin-tab-link <%= activeTab !== 'performances' ? 'active' : '' %>">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                </svg>
+                <span>Tâm Thư & Order Bài Hát</span>
+                <span class="count-badge"><%= stats.total %></span>
+            </a>
+            <a href="/admin?tab=performances" class="admin-tab-link <%= activeTab === 'performances' ? 'active' : '' %>">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="22"/>
+                </svg>
+                <span>Đăng Ký Giao Lưu Sân Khấu</span>
+                <span class="count-badge"><%= perfStats.total %></span>
+            </a>
         </div>
 
-        <!-- Filter bar -->
-        <div class="admin-controls-card">
-            <form action="/admin" method="GET" class="filter-form">
-                <div class="filter-tabs">
-                    <a href="/admin?status=all<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" 
-                       class="filter-tab <%= currentStatus === 'all' ? 'active' : '' %>">
-                       Tất cả (<%= stats.total %>)
-                    </a>
-                    <a href="/admin?status=pending<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" 
-                       class="filter-tab <%= currentStatus === 'pending' ? 'active' : '' %>">
-                       ⏳ Chờ duyệt (<%= stats.pending %>)
-                    </a>
-                    <a href="/admin?status=selected<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" 
-                       class="filter-tab <%= currentStatus === 'selected' ? 'active' : '' %>">
-                       🎸 Đã chọn cho Band (<%= stats.selected %>)
-                    </a>
-                    <a href="/admin?status=played<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" 
-                       class="filter-tab <%= currentStatus === 'played' ? 'active' : '' %>">
-                       ✅ Đã biểu diễn (<%= stats.played %>)
-                    </a>
-                </div>
+        <% if (activeTab === 'performances') { %>
+            <!-- ============================================== -->
+            <!-- SECTION 2: QUẢN LÝ TIẾT MỤC GIAO LƯU SÂN KHẤU -->
+            <!-- ============================================== -->
 
-                <div class="search-box-wrap">
-                    <input 
-                        type="hidden" 
-                        name="status" 
-                        value="<%= currentStatus %>"
-                    />
-                    <input 
-                        type="text" 
-                        name="search" 
-                        class="search-input" 
-                        placeholder="🔍 Tìm theo tên bài hát, thầy cô, người gửi..." 
-                        value="<%= searchQuery %>"
-                    />
-                    <button type="submit" class="btn-sm btn-search">Tìm kiếm</button>
-                    <% if (searchQuery) { %>
-                        <a href="/admin?status=<%= currentStatus %>" class="clear-search">Xóa tìm kiếm</a>
-                    <% } %>
+            <!-- Stats summary cards for Performances -->
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card">
+                    <span class="stat-title">Tổng số tiết mục</span>
+                    <span class="stat-val"><%= perfStats.total %></span>
+                    <span class="stat-sub">Đăng ký giao lưu sân khấu</span>
                 </div>
-            </form>
-        </div>
+                <div class="admin-stat-card border-warning">
+                    <span class="stat-title">Chờ duyệt / Test âm thanh</span>
+                    <span class="stat-val text-warning"><%= perfStats.pending %></span>
+                    <span class="stat-sub">Cần liên hệ soundcheck</span>
+                </div>
+                <div class="admin-stat-card border-success">
+                    <span class="stat-title">Đã duyệt & Xếp lịch</span>
+                    <span class="stat-val text-success"><%= perfStats.approved %></span>
+                    <span class="stat-sub">Sẵn sàng biểu diễn</span>
+                </div>
+                <div class="admin-stat-card border-purple">
+                    <span class="stat-title">Đã diễn xong</span>
+                    <span class="stat-val text-purple"><%= perfStats.completed %></span>
+                    <span class="stat-sub">Hoàn thành tiết mục</span>
+                </div>
+            </div>
 
-        <!-- Orders list -->
-        <% if (orders && orders.length > 0) { %>
-            <div class="order-cards-grid">
-                <% orders.forEach(function(order, index) { 
-                    const badge = getStatusBadge(order.status);
-                %>
-                    <div class="order-item-card status-<%= order.status %>" id="order-card-<%= order.id %>">
-                        <div class="order-card-top">
-                            <div class="sender-info-block">
-                                <span class="order-num">#<%= orders.length - index %></span>
-                                <div>
-                                    <h4 class="sender-name">
-                                        <%= order.senderName %>
-                                        <% if (order.isAnonymous) { %>
-                                            <span class="anonymous-pill">Ẩn danh</span>
-                                        <% } %>
-                                    </h4>
-                                    <span class="sender-meta">
-                                        <%= order.senderClass ? `${order.senderClass} • ` : '' %>
-                                        <%= formatDateVN(order.createdAt) %>
-                                    </span>
+            <!-- Filter bar for Performances -->
+            <div class="admin-controls-card">
+                <form action="/admin" method="GET" class="filter-form">
+                    <input type="hidden" name="tab" value="performances">
+                    <div class="filter-tabs">
+                        <a href="/admin?tab=performances&status=all<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" 
+                           class="filter-tab <%= currentStatus === 'all' ? 'active' : '' %>">
+                           Tất cả (<%= perfStats.total %>)
+                        </a>
+                        <a href="/admin?tab=performances&status=pending<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" 
+                           class="filter-tab <%= currentStatus === 'pending' ? 'active' : '' %>">
+                           Chờ duyệt (<%= perfStats.pending %>)
+                        </a>
+                        <a href="/admin?tab=performances&status=approved<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" 
+                           class="filter-tab <%= currentStatus === 'approved' ? 'active' : '' %>">
+                           Đã xếp lịch (<%= perfStats.approved %>)
+                        </a>
+                        <a href="/admin?tab=performances&status=completed<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" 
+                           class="filter-tab <%= currentStatus === 'completed' ? 'active' : '' %>">
+                           Đã diễn (<%= perfStats.completed %>)
+                        </a>
+                    </div>
+
+                    <div class="search-box-wrap">
+                        <input type="hidden" name="status" value="<%= currentStatus %>">
+                        <input 
+                            type="text" 
+                            name="search" 
+                            class="search-input" 
+                            placeholder="Tìm theo ca khúc, người biểu diễn, SĐT..." 
+                            value="<%= searchQuery %>"
+                        />
+                        <button type="submit" class="btn-sm btn-search">Tìm kiếm</button>
+                        <% if (searchQuery) { %>
+                            <a href="/admin?tab=performances&status=<%= currentStatus %>" class="clear-search">Xóa tìm kiếm</a>
+                        <% } %>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Performances list -->
+            <% if (performances && performances.length > 0) { %>
+                <div class="order-cards-grid">
+                    <% performances.forEach(function(perf, index) { 
+                        const badge = getPerformanceStatusBadge(perf.status);
+                    %>
+                        <div class="order-item-card status-<%= perf.status %>" id="perf-card-<%= perf.id %>">
+                            <div class="order-card-top">
+                                <div class="sender-info-block">
+                                    <span class="order-num">#P<%= performances.length - index %></span>
+                                    <div>
+                                        <h4 class="sender-name">
+                                            <%= perf.performerName %>
+                                            <span class="member-count-pill"><%= perf.memberCount === 'solo' ? 'Solo' : (perf.memberCount === 'duo' ? 'Song/Tam ca' : 'Band/Nhóm') %></span>
+                                        </h4>
+                                        <span class="sender-meta">
+                                            <%= perf.performerClass ? `${perf.performerClass} • ` : '' %>
+                                            <%= formatDateVN(perf.createdAt) %>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="status-badge-wrap">
+                                    <span class="badge <%= badge.className %>"><%= badge.label %></span>
+                                    <span class="badge badge-type-info"><%= getPerformanceTypeLabel(perf.performanceType) %></span>
                                 </div>
                             </div>
 
-                            <div class="status-badge-wrap">
-                                <span class="badge <%= badge.className %>"><%= badge.label %></span>
-                                <% if (order.allowBroadcast) { %>
-                                    <span class="badge badge-broadcast" title="Cho phép đọc trên sân khấu">🎙️ Được đọc trên stage</span>
-                                <% } else { %>
-                                    <span class="badge badge-private" title="Chỉ gửi riêng thầy cô">🔒 Thư riêng</span>
+                            <!-- Song details -->
+                            <div class="song-order-block">
+                                <div class="song-detail-line">
+                                    <svg class="music-svg-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M9 18V5l12-2v13"/>
+                                        <circle cx="6" cy="18" r="3"/>
+                                        <circle cx="18" cy="16" r="3"/>
+                                    </svg>
+                                    <div class="song-meta">
+                                        <span class="song-title"><strong><%= perf.songTitle %></strong></span>
+                                        <% if (perf.songArtist) { %>
+                                            <span class="song-artist">- <%= perf.songArtist %></span>
+                                        <% } %>
+                                    </div>
+                                </div>
+
+                                <div class="order-sub-detail contact-line">
+                                    <span class="sub-label">SĐT / Zalo liên hệ:</span>
+                                    <strong class="sub-val highlight"><%= perf.performerContact %></strong>
+                                </div>
+
+                                <% if (perf.techRequest) { %>
+                                    <div class="order-sub-detail">
+                                        <span class="sub-label">Yêu cầu âm thanh:</span>
+                                        <span class="sub-val"><%= perf.techRequest %></span>
+                                    </div>
+                                <% } %>
+
+                                <% if (perf.sampleLink) { %>
+                                    <div class="order-sub-detail">
+                                        <span class="sub-label">Link Beat / Demo:</span>
+                                        <a href="<%= perf.sampleLink %>" target="_blank" rel="noopener noreferrer" class="link-external"><%= perf.sampleLink %></a>
+                                    </div>
+                                <% } %>
+
+                                <% if (perf.note) { %>
+                                    <div class="order-sub-detail band-note-highlight">
+                                        <span class="sub-label">Lời nhắn gửi BTC:</span>
+                                        <span class="sub-val"><%= perf.note %></span>
+                                    </div>
+                                <% } %>
+
+                                <% if (perf.scheduledTime) { %>
+                                    <div class="order-sub-detail scheduled-line">
+                                        <span class="sub-label">Khung giờ biểu diễn:</span>
+                                        <strong class="sub-val text-success">🕒 <%= perf.scheduledTime %></strong>
+                                    </div>
                                 <% } %>
                             </div>
-                        </div>
 
-                        <!-- Recipient & Letter -->
-                        <div class="letter-content-block">
-                            <div class="recipient-line">
-                                <span class="recipient-label">Kính gửi:</span>
-                                <strong class="recipient-name">🌸 <%= order.recipientTeacher %></strong>
+                            <!-- Management action forms -->
+                            <div class="order-card-actions">
+                                <form action="/admin/performance/status/<%= perf.id %>" method="POST" class="status-action-form">
+                                    <input type="hidden" name="status" value="approved">
+                                    <input type="text" name="scheduledTime" class="input-mini-time" placeholder="Giờ diễn (vd: 20h15)" value="<%= perf.scheduledTime || '' %>">
+                                    <button type="submit" class="btn-xs btn-select-band <%= perf.status === 'approved' ? 'active' : '' %>">
+                                        Duyệt & Xếp lịch
+                                    </button>
+                                </form>
+
+                                <form action="/admin/performance/status/<%= perf.id %>" method="POST" class="status-action-form">
+                                    <input type="hidden" name="status" value="completed">
+                                    <button type="submit" class="btn-xs btn-mark-played <%= perf.status === 'completed' ? 'active' : '' %>">
+                                        Đã diễn xong
+                                    </button>
+                                </form>
+
+                                <form action="/admin/performance/status/<%= perf.id %>" method="POST" class="status-action-form">
+                                    <input type="hidden" name="status" value="pending">
+                                    <button type="submit" class="btn-xs btn-reset-pending <%= perf.status === 'pending' ? 'active' : '' %>">
+                                        Chờ
+                                    </button>
+                                </form>
+
+                                <form action="/admin/performance/delete/<%= perf.id %>" method="POST" class="status-action-form delete-form" onsubmit="return confirm('Bạn có chắc chắn muốn xóa tiết mục đăng ký này không?')">
+                                    <button type="submit" class="btn-xs btn-danger">Xóa</button>
+                                </form>
                             </div>
-
-                            <% if (order.letterTitle) { %>
-                                <h5 class="letter-title-preview">"<%= order.letterTitle %>"</h5>
-                            <% } %>
-
-                            <div class="letter-text-box">
-                                <p><%= order.letterContent %></p>
-                            </div>
                         </div>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                <div class="empty-state-box">
+                    <div class="empty-icon-wrap" aria-hidden="true">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="22"/>
+                        </svg>
+                    </div>
+                    <h3>Chưa có tiết mục đăng ký giao lưu nào!</h3>
+                    <p>Hãy chia sẻ đường dẫn cho sinh viên và các CLB tại KTX Hòa Lạc để cùng đăng ký tỏa sáng.</p>
+                    <a href="/?tab=performance#order-form" class="btn-primary-glow mt-3">Tới Trang Đăng Ký Giao Lưu</a>
+                </div>
+            <% } %>
 
-                        <!-- Song Request & Band Note -->
-                        <div class="song-order-block">
-                            <div class="song-detail-line">
-                                <svg class="music-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 18V5l12-2v13"/>
-                                    <circle cx="6" cy="18" r="3"/>
-                                    <circle cx="18" cy="16" r="3"/>
-                                </svg>
-                                <div class="song-meta">
-                                    <span class="song-title"><strong><%= order.songTitle %></strong></span>
-                                    <% if (order.songArtist) { %>
-                                        <span class="song-artist">- <%= order.songArtist %></span>
+        <% } else { %>
+            <!-- ============================================== -->
+            <!-- SECTION 1: QUẢN LÝ TÂM THƯ & ORDER CA KHÚC -->
+            <!-- ============================================== -->
+
+            <!-- Stats summary cards for Orders -->
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card">
+                    <span class="stat-title">Tổng số đơn gửi về</span>
+                    <span class="stat-val"><%= stats.total %></span>
+                    <span class="stat-sub">Bao gồm thư & order bài hát</span>
+                </div>
+                <div class="admin-stat-card border-warning">
+                    <span class="stat-title">Chờ duyệt / Xem xét</span>
+                    <span class="stat-val text-warning"><%= stats.pending %></span>
+                    <span class="stat-sub">Chưa gán kịch bản</span>
+                </div>
+                <div class="admin-stat-card border-success">
+                    <span class="stat-title">Đã chọn cho Ban nhạc</span>
+                    <span class="stat-val text-success"><%= stats.selected %></span>
+                    <span class="stat-sub">Sẵn sàng biểu diễn</span>
+                </div>
+                <div class="admin-stat-card border-purple">
+                    <span class="stat-title">Được phép đọc trên sân khấu</span>
+                    <span class="stat-val text-purple"><%= stats.broadcastable %></span>
+                    <span class="stat-sub">Sinh viên đồng ý công khai</span>
+                </div>
+            </div>
+
+            <!-- Filter bar for Orders -->
+            <div class="admin-controls-card">
+                <form action="/admin" method="GET" class="filter-form">
+                    <input type="hidden" name="tab" value="orders">
+                    <div class="filter-tabs">
+                        <a href="/admin?tab=orders&status=all<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" 
+                           class="filter-tab <%= currentStatus === 'all' ? 'active' : '' %>">
+                           Tất cả (<%= stats.total %>)
+                        </a>
+                        <a href="/admin?tab=orders&status=pending<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" 
+                           class="filter-tab <%= currentStatus === 'pending' ? 'active' : '' %>">
+                           Chờ duyệt (<%= stats.pending %>)
+                        </a>
+                        <a href="/admin?tab=orders&status=selected<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" 
+                           class="filter-tab <%= currentStatus === 'selected' ? 'active' : '' %>">
+                           Đã chọn cho Band (<%= stats.selected %>)
+                        </a>
+                        <a href="/admin?tab=orders&status=played<%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" 
+                           class="filter-tab <%= currentStatus === 'played' ? 'active' : '' %>">
+                           Đã biểu diễn / Đã đọc (<%= stats.played %>)
+                        </a>
+                    </div>
+
+                    <div class="search-box-wrap">
+                        <input type="hidden" name="status" value="<%= currentStatus %>">
+                        <input 
+                            type="text" 
+                            name="search" 
+                            class="search-input" 
+                            placeholder="Tìm theo tên bài hát, thầy cô, người gửi..." 
+                            value="<%= searchQuery %>"
+                        />
+                        <button type="submit" class="btn-sm btn-search">Tìm kiếm</button>
+                        <% if (searchQuery) { %>
+                            <a href="/admin?tab=orders&status=<%= currentStatus %>" class="clear-search">Xóa tìm kiếm</a>
+                        <% } %>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Orders list -->
+            <% if (orders && orders.length > 0) { %>
+                <div class="order-cards-grid">
+                    <% orders.forEach(function(order, index) { 
+                        const badge = getStatusBadge(order.status);
+                    %>
+                        <div class="order-item-card status-<%= order.status %>" id="order-card-<%= order.id %>">
+                            <div class="order-card-top">
+                                <div class="sender-info-block">
+                                    <span class="order-num">#<%= orders.length - index %></span>
+                                    <div>
+                                        <h4 class="sender-name">
+                                            <%= order.senderName %>
+                                            <% if (order.isAnonymous) { %>
+                                                <span class="anonymous-pill">Ẩn danh</span>
+                                            <% } %>
+                                        </h4>
+                                        <span class="sender-meta">
+                                            <%= order.senderClass ? `${order.senderClass} • ` : '' %>
+                                            <%= formatDateVN(order.createdAt) %>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="status-badge-wrap">
+                                    <span class="badge <%= badge.className %>"><%= badge.label %></span>
+                                    <% if (order.allowBroadcast) { %>
+                                        <span class="badge badge-broadcast" title="Cho phép đọc trên sân khấu">Được đọc trên stage</span>
+                                    <% } else { %>
+                                        <span class="badge badge-private" title="Chỉ gửi riêng thầy cô">Thư riêng</span>
                                     <% } %>
                                 </div>
                             </div>
 
-                            <% if (order.songMeaning) { %>
-                                <div class="order-sub-detail">
-                                    <span class="sub-label">Ý nghĩa:</span>
-                                    <span class="sub-val"><%= order.songMeaning %></span>
+                            <!-- Recipient & Letter -->
+                            <div class="letter-content-block">
+                                <div class="recipient-line">
+                                    <span class="recipient-label">Kính gửi:</span>
+                                    <strong class="recipient-name"><%= order.recipientTeacher %></strong>
                                 </div>
-                            <% } %>
 
-                            <% if (order.bandNote) { %>
-                                <div class="order-sub-detail band-note-highlight">
-                                    <span class="sub-label">Nhắn riêng Ban nhạc:</span>
-                                    <span class="sub-val"><%= order.bandNote %></span>
-                                </div>
-                            <% } %>
+                                <% if (order.letterTitle) { %>
+                                    <h5 class="letter-title-preview">"<%= order.letterTitle %>"</h5>
+                                <% } %>
 
-                            <% if (order.senderContact) { %>
-                                <div class="order-sub-detail contact-line">
-                                    <span class="sub-label">Liên hệ:</span>
-                                    <span class="sub-val"><%= order.senderContact %></span>
+                                <div class="letter-text-box">
+                                    <p><%= order.letterContent %></p>
                                 </div>
-                            <% } %>
+                            </div>
+
+                            <!-- Song Request & Band Note -->
+                            <div class="song-order-block">
+                                <div class="song-detail-line">
+                                    <svg class="music-svg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M9 18V5l12-2v13"/>
+                                        <circle cx="6" cy="18" r="3"/>
+                                        <circle cx="18" cy="16" r="3"/>
+                                    </svg>
+                                    <div class="song-meta">
+                                        <span class="song-title"><strong><%= order.songTitle %></strong></span>
+                                        <% if (order.songArtist) { %>
+                                            <span class="song-artist">- <%= order.songArtist %></span>
+                                        <% } %>
+                                    </div>
+                                </div>
+
+                                <% if (order.songMeaning) { %>
+                                    <div class="order-sub-detail">
+                                        <span class="sub-label">Ý nghĩa:</span>
+                                        <span class="sub-val"><%= order.songMeaning %></span>
+                                    </div>
+                                <% } %>
+
+                                <% if (order.bandNote) { %>
+                                    <div class="order-sub-detail band-note-highlight">
+                                        <span class="sub-label">Nhắn riêng Ban nhạc:</span>
+                                        <span class="sub-val"><%= order.bandNote %></span>
+                                    </div>
+                                <% } %>
+
+                                <% if (order.senderContact) { %>
+                                    <div class="order-sub-detail contact-line">
+                                        <span class="sub-label">Liên hệ:</span>
+                                        <span class="sub-val"><%= order.senderContact %></span>
+                                    </div>
+                                <% } %>
+                            </div>
+
+                            <!-- Admin Actions -->
+                            <div class="order-card-actions">
+                                <form action="/admin/status/<%= order.id %>" method="POST" class="status-action-form">
+                                    <input type="hidden" name="status" value="selected">
+                                    <button type="submit" class="btn-xs btn-select-band <%= order.status === 'selected' ? 'active' : '' %>">
+                                        Chọn cho Band
+                                    </button>
+                                </form>
+
+                                <form action="/admin/status/<%= order.id %>" method="POST" class="status-action-form">
+                                    <input type="hidden" name="status" value="played">
+                                    <button type="submit" class="btn-xs btn-mark-played <%= order.status === 'played' ? 'active' : '' %>">
+                                        Đã biểu diễn / Đã đọc
+                                    </button>
+                                </form>
+
+                                <form action="/admin/status/<%= order.id %>" method="POST" class="status-action-form">
+                                    <input type="hidden" name="status" value="pending">
+                                    <button type="submit" class="btn-xs btn-reset-pending <%= order.status === 'pending' ? 'active' : '' %>">
+                                        Chờ
+                                    </button>
+                                </form>
+
+                                <form action="/admin/delete/<%= order.id %>" method="POST" class="status-action-form delete-form" onsubmit="return confirm('Bạn có chắc chắn muốn xóa thư/order này không?')">
+                                    <button type="submit" class="btn-xs btn-danger">Xóa</button>
+                                </form>
+                            </div>
                         </div>
-
-                        <!-- Admin Actions -->
-                        <div class="order-card-actions">
-                            <form action="/admin/status/<%= order.id %>" method="POST" class="status-action-form">
-                                <input type="hidden" name="status" value="selected">
-                                <button type="submit" class="btn-xs btn-select-band <%= order.status === 'selected' ? 'active' : '' %>">
-                                    🎸 Chọn cho Band
-                                </button>
-                            </form>
-
-                            <form action="/admin/status/<%= order.id %>" method="POST" class="status-action-form">
-                                <input type="hidden" name="status" value="played">
-                                <button type="submit" class="btn-xs btn-mark-played <%= order.status === 'played' ? 'active' : '' %>">
-                                    ✅ Đã biểu diễn / Đã đọc
-                                </button>
-                            </form>
-
-                            <form action="/admin/status/<%= order.id %>" method="POST" class="status-action-form">
-                                <input type="hidden" name="status" value="pending">
-                                <button type="submit" class="btn-xs btn-reset-pending <%= order.status === 'pending' ? 'active' : '' %>">
-                                    ⏳ Chờ
-                                </button>
-                            </form>
-
-                            <form action="/admin/delete/<%= order.id %>" method="POST" class="status-action-form delete-form" onsubmit="return confirm('Bạn có chắc chắn muốn xóa thư/order này không?')">
-                                <button type="submit" class="btn-xs btn-danger">🗑️ Xóa</button>
-                            </form>
-                        </div>
-                    </div>
-                <% }); %>
-            </div>
-        <% } else { %>
-            <div class="empty-state-box">
-                <div class="empty-icon-wrap" aria-hidden="true">
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
-                        <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
-                    </svg>
+                    <% }); %>
                 </div>
-                <h3>Chưa có bức thư hoặc order bài hát nào!</h3>
-                <p>Hãy chia sẻ đường dẫn trang chủ cho sinh viên và các bạn trong KTX để gửi tâm thư nhé.</p>
-                <a href="/" class="btn-primary-glow mt-3">Tới Trang Gửi Thư</a>
-            </div>
+            <% } else { %>
+                <div class="empty-state-box">
+                    <div class="empty-icon-wrap" aria-hidden="true">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+                            <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+                        </svg>
+                    </div>
+                    <h3>Chưa có bức thư hoặc order bài hát nào!</h3>
+                    <p>Hãy chia sẻ đường dẫn trang chủ cho sinh viên và các bạn trong KTX để gửi tâm thư nhé.</p>
+                    <a href="/" class="btn-primary-glow mt-3">Tới Trang Gửi Thư</a>
+                </div>
+            <% } %>
+
         <% } %>
     </main>
 

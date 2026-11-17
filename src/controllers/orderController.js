@@ -1,6 +1,9 @@
 const storageService = require('../services/storageService');
+const performanceStorageService = require('../services/performanceStorageService');
 const OrderModel = require('../models/orderModel');
+const PerformanceModel = require('../models/performanceModel');
 const appConfig = require('../config/appConfig');
+const { getPerformanceTypeLabel } = require('../utils/helpers');
 
 const POPULAR_TEACHER_SONGS = [
     { title: 'Mong Ước Kỷ Niệm Xưa', artist: 'Xuân Phương', tag: 'Kỷ niệm mái trường' },
@@ -15,18 +18,24 @@ const POPULAR_TEACHER_SONGS = [
 
 class OrderController {
     /**
-     * Render the main landing page with Hero section and Order Form
+     * Render the main landing page with Hero section, Order Form & Performance Form
      */
     async renderIndex(req, res) {
         try {
             const stats = await storageService.getStatistics();
+            const perfStats = await performanceStorageService.getStatistics();
+
             res.render('index', {
-                pageTitle: `${appConfig.appName} - Gửi Tâm Thư & Order Bài Hát`,
+                pageTitle: `${appConfig.appName} - Gửi Tâm Thư & Đăng Ký Giao Lưu Âm Nhạc`,
                 config: appConfig,
                 popularSongs: POPULAR_TEACHER_SONGS,
                 stats,
+                perfStats,
+                activeTab: req.query?.tab || 'order',
                 formData: {},
-                errors: []
+                perfFormData: {},
+                errors: [],
+                perfErrors: []
             });
         } catch (error) {
             console.error('Error rendering index:', error);
@@ -35,7 +44,7 @@ class OrderController {
     }
 
     /**
-     * Handle form submission (HTML Form and AJAX JSON support)
+     * Handle order submission (HTML Form and AJAX JSON support)
      */
     async submitOrder(req, res) {
         try {
@@ -52,13 +61,18 @@ class OrderController {
                     });
                 }
                 const stats = await storageService.getStatistics();
+                const perfStats = await performanceStorageService.getStatistics();
                 return res.status(400).render('index', {
                     pageTitle: `${appConfig.appName} - Gửi Tâm Thư & Order Bài Hát`,
                     config: appConfig,
                     popularSongs: POPULAR_TEACHER_SONGS,
                     stats,
+                    perfStats,
+                    activeTab: 'order',
                     formData: req.body,
-                    errors: validation.errors
+                    perfFormData: {},
+                    errors: validation.errors,
+                    perfErrors: []
                 });
             }
 
@@ -69,12 +83,11 @@ class OrderController {
                     success: true,
                     message: 'Tâm thư và bài hát đã được gửi thành công đến BTC Hola Radio!',
                     orderId: savedOrder.id,
-                    redirectUrl: `/thank-you?id=${savedOrder.id}`
+                    redirectUrl: `/thank-you?id=${savedOrder.id}&type=order`
                 });
             }
 
-            // Normal form submit redirects to thank-you page
-            res.redirect(`/thank-you?id=${savedOrder.id}`);
+            res.redirect(`/thank-you?id=${savedOrder.id}&type=order`);
         } catch (error) {
             console.error('Error submitting order:', error);
             if (req.xhr) {
@@ -85,20 +98,83 @@ class OrderController {
     }
 
     /**
+     * Handle performance registration submission
+     */
+    async submitPerformance(req, res) {
+        try {
+            const perfInstance = new PerformanceModel(req.body);
+            const validation = perfInstance.validate();
+
+            const isAjax = req.xhr || req.headers.accept?.indexOf('json') > -1 || req.headers['content-type']?.includes('application/json');
+
+            if (!validation.isValid) {
+                if (isAjax) {
+                    return res.status(400).json({
+                        success: false,
+                        errors: validation.errors
+                    });
+                }
+                const stats = await storageService.getStatistics();
+                const perfStats = await performanceStorageService.getStatistics();
+                return res.status(400).render('index', {
+                    pageTitle: `${appConfig.appName} - Đăng Ký Giao Lưu Âm Nhạc`,
+                    config: appConfig,
+                    popularSongs: POPULAR_TEACHER_SONGS,
+                    stats,
+                    perfStats,
+                    activeTab: 'performance',
+                    formData: {},
+                    perfFormData: req.body,
+                    errors: [],
+                    perfErrors: validation.errors
+                });
+            }
+
+            const savedPerf = await performanceStorageService.addPerformance(perfInstance);
+
+            if (isAjax) {
+                return res.status(201).json({
+                    success: true,
+                    message: 'Đăng ký tiết mục giao lưu thành công! BTC sẽ liên hệ bạn để soundcheck.',
+                    perfId: savedPerf.id,
+                    redirectUrl: `/thank-you?id=${savedPerf.id}&type=performance`
+                });
+            }
+
+            res.redirect(`/thank-you?id=${savedPerf.id}&type=performance`);
+        } catch (error) {
+            console.error('Error submitting performance:', error);
+            if (req.xhr) {
+                return res.status(500).json({ success: false, errors: ['Đã có lỗi xảy ra khi gửi đăng ký. Vui lòng thử lại.'] });
+            }
+            res.status(500).send('Đã xảy ra lỗi khi xử lý đăng ký giao lưu.');
+        }
+    }
+
+    /**
      * Render Thank You confirmation page
      */
     async renderThankYou(req, res) {
         try {
-            const orderId = req.query.id;
+            const { id, type } = req.query || {};
             let order = null;
-            if (orderId) {
-                order = await storageService.getOrderById(orderId);
+            let performance = null;
+
+            if (type === 'performance' && id) {
+                performance = await performanceStorageService.getPerformanceById(id);
+            } else if (id) {
+                order = await storageService.getOrderById(id);
             }
 
             res.render('thank-you', {
-                pageTitle: 'Cảm Ơn Bạn Đã Gửi Tâm Thư | Hola Radio',
+                pageTitle: type === 'performance' 
+                    ? 'Đăng Ký Tiết Mục Giao Lưu Thành Công | Hola Radio' 
+                    : 'Cảm Ơn Bạn Đã Gửi Tâm Thư | Hola Radio',
                 config: appConfig,
-                order
+                type: type || 'order',
+                order,
+                performance,
+                getPerformanceTypeLabel
             });
         } catch (error) {
             console.error('Error rendering thank-you page:', error);
@@ -112,7 +188,8 @@ class OrderController {
     async getStats(req, res) {
         try {
             const stats = await storageService.getStatistics();
-            res.json(stats);
+            const perfStats = await performanceStorageService.getStatistics();
+            res.json({ orders: stats, performances: perfStats });
         } catch (error) {
             res.status(500).json({ error: 'Failed to fetch stats' });
         }

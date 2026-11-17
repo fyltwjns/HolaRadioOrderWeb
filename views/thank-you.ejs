@@ -16,71 +16,163 @@
 
     <main class="container thank-you-container">
         <div class="thank-you-card">
-            <div class="thank-you-header">
-                <div class="success-badge-wrap" aria-hidden="true">
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                        <polyline points="22 4 12 14.01 9 11.01"/>
-                    </svg>
+            
+            <% if (type === 'performance') { %>
+                <!-- ===================================== -->
+                <!-- HEADER CHO ĐĂNG KÝ GIAO LƯU ÂM NHẠC -->
+                <!-- ===================================== -->
+                <div class="thank-you-header">
+                    <div class="success-badge-wrap" aria-hidden="true">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="22"/>
+                        </svg>
+                    </div>
+                    <h1 class="thank-you-title">Đăng Ký Tiết Mục Thành Công!</h1>
+                    <p class="thank-you-subtitle">
+                        Đăng ký giao lưu sân khấu của bạn đã được chuyển tới Ban Tổ Chức Hola Radio và Ban nhạc <strong>CLB Đa Nghệ Đoàn</strong>.
+                    </p>
                 </div>
-                <h1 class="thank-you-title">Gửi Tâm Thư & Order Thành Công!</h1>
-                <p class="thank-you-subtitle">
-                    Lời chúc và bài hát của bạn đã được chuyển đến hòm thư Hola Radio và Ban nhạc <strong>CLB Đa Nghệ Đoàn</strong>.
-                </p>
-            </div>
 
-            <% if (order) { %>
-                <div class="submitted-summary-box">
-                    <h3 class="summary-box-title">Thông tin bạn vừa gửi</h3>
-                    
-                    <div class="summary-grid">
-                        <div class="summary-item">
-                            <span class="summary-label">Người gửi:</span>
-                            <span class="summary-val"><%= order.senderName %> <%= order.senderClass ? `(${order.senderClass})` : '' %></span>
+                <% if (performance) { %>
+                    <div class="submitted-summary-box">
+                        <h3 class="summary-box-title">Chi tiết tiết mục đã đăng ký</h3>
+                        
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <span class="summary-label">Người / Nhóm diễn:</span>
+                                <span class="summary-val highlight"><%= performance.performerName %> <%= performance.performerClass ? `(${performance.performerClass})` : '' %></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Số điện thoại / Zalo:</span>
+                                <span class="summary-val"><%= performance.performerContact %></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Bài hát đăng ký:</span>
+                                <span class="summary-val song-name"><%= performance.songTitle %> <%= performance.songArtist ? `(${performance.songArtist})` : '' %></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Hình thức:</span>
+                                <span class="summary-val"><%= getPerformanceTypeLabel(performance.performanceType) %></span>
+                            </div>
+                            <% if (performance.techRequest) { %>
+                                <div class="summary-item full-width-item">
+                                    <span class="summary-label">Yêu cầu kỹ thuật:</span>
+                                    <span class="summary-val"><%= performance.techRequest %></span>
+                                </div>
+                            <% } %>
+                            <% if (performance.sampleLink) { %>
+                                <div class="summary-item full-width-item">
+                                    <span class="summary-label">Link Beat / Demo:</span>
+                                    <span class="summary-val"><a href="<%= performance.sampleLink %>" target="_blank" rel="noopener noreferrer" class="link-external"><%= performance.sampleLink %></a></span>
+                                </div>
+                            <% } %>
                         </div>
-                        <div class="summary-item">
-                            <span class="summary-label">Thầy/Cô nhận:</span>
-                            <span class="summary-val highlight"><%= order.recipientTeacher %></span>
+
+                        <% if (performance.note) { %>
+                            <div class="summary-letter-preview">
+                                <span class="preview-label">Lời nhắn gửi BTC:</span>
+                                <blockquote class="preview-quote">
+                                    "<%= performance.note %>"
+                                </blockquote>
+                            </div>
+                        <% } %>
+                    </div>
+                <% } %>
+
+                <!-- Lời nhắc Soundcheck cho tiết mục biểu diễn -->
+                <div class="event-reminder-box reminder-soundcheck">
+                    <div class="reminder-icon-wrap" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <div class="reminder-text">
+                        <h4>Quan Trọng: Tổng duyệt âm thanh (Soundcheck) lúc 18h30 - Ngày 17/11!</h4>
+                        <p>
+                            Vui lòng có mặt tại <strong>Sân KTX B - C lúc 18h30</strong> để cùng Ban kỹ thuật âm thanh test micro, chỉnh tone nhạc và chốt thứ tự biểu diễn trước khi chương trình chính thức bắt đầu lúc 19h00 nhé!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="thank-you-actions">
+                    <a href="/" class="btn-primary-glow">Về Trang Chủ</a>
+                    <a href="/#order-form" class="btn-secondary-outline">Gửi Thêm Tâm Thư / Order Bài Hát</a>
+                </div>
+
+            <% } else { %>
+                <!-- ===================================== -->
+                <!-- HEADER CHO GỬI TÂM THƯ & ORDER BÀI HÁT -->
+                <!-- ===================================== -->
+                <div class="thank-you-header">
+                    <div class="success-badge-wrap" aria-hidden="true">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <h1 class="thank-you-title">Gửi Tâm Thư & Order Thành Công!</h1>
+                    <p class="thank-you-subtitle">
+                        Lời chúc và bài hát của bạn đã được chuyển đến hòm thư Hola Radio và Ban nhạc <strong>CLB Đa Nghệ Đoàn</strong>.
+                    </p>
+                </div>
+
+                <% if (order) { %>
+                    <div class="submitted-summary-box">
+                        <h3 class="summary-box-title">Thông tin bạn vừa gửi</h3>
+                        
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <span class="summary-label">Người gửi:</span>
+                                <span class="summary-val"><%= order.senderName %> <%= order.senderClass ? `(${order.senderClass})` : '' %></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Thầy/Cô nhận:</span>
+                                <span class="summary-val highlight"><%= order.recipientTeacher %></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Bài hát đã order:</span>
+                                <span class="summary-val song-name"><%= order.songTitle %> <%= order.songArtist ? `(${order.songArtist})` : '' %></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Quyền đọc thư:</span>
+                                <span class="summary-val"><%= order.allowBroadcast ? 'Đồng ý để MC đọc trên sân khấu' : 'Giữ riêng tư' %></span>
+                            </div>
                         </div>
-                        <div class="summary-item">
-                            <span class="summary-label">Bài hát đã order:</span>
-                            <span class="summary-val song-name"><%= order.songTitle %> <%= order.songArtist ? `(${order.songArtist})` : '' %></span>
-                        </div>
-                        <div class="summary-item">
-                            <span class="summary-label">Quyền đọc thư:</span>
-                            <span class="summary-val"><%= order.allowBroadcast ? 'Đồng ý để MC đọc trên sân khấu' : 'Giữ riêng tư' %></span>
+
+                        <div class="summary-letter-preview">
+                            <span class="preview-label">Trích đoạn tâm thư:</span>
+                            <blockquote class="preview-quote">
+                                "<%= order.letterContent %>"
+                            </blockquote>
                         </div>
                     </div>
+                <% } %>
 
-                    <div class="summary-letter-preview">
-                        <span class="preview-label">Trích đoạn tâm thư:</span>
-                        <blockquote class="preview-quote">
-                            "<%= order.letterContent %>"
-                        </blockquote>
+                <!-- Lời nhắc về đêm nhạc theo kịch bản -->
+                <div class="event-reminder-box">
+                    <div class="reminder-icon-wrap" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
                     </div>
+                    <div class="reminder-text">
+                        <h4>Hẹn gặp bạn lúc 19h00 - Ngày 17/11 tại Sân KTX B - C, Hòa Lạc!</h4>
+                        <p>
+                            Đừng quên ghé qua <strong>quầy Finger Food</strong> (bên phải sân khấu) để thưởng thức bánh ngọt và nước uống miễn phí, đồng thời chuẩn bị sẵn sàng cho <strong>khoảnh khắc biển đèn Flash</strong> hòa ca bài hát <em>"Mong Ước Kỷ Niệm Xưa"</em> nhé!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="thank-you-actions">
+                    <a href="/" class="btn-primary-glow">Về Trang Chủ</a>
+                    <a href="/?tab=performance#order-form" class="btn-secondary-outline">Đăng Ký Tiết Mục Giao Lưu Sân Khấu</a>
                 </div>
             <% } %>
 
-            <!-- Lời nhắc về đêm nhạc theo kịch bản -->
-            <div class="event-reminder-box">
-                <div class="reminder-icon-wrap" aria-hidden="true">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/>
-                        <polyline points="12 6 12 12 16 14"/>
-                    </svg>
-                </div>
-                <div class="reminder-text">
-                    <h4>Hẹn gặp bạn lúc 19h00 - Ngày 17/11 tại Sân KTX B - C, Hòa Lạc!</h4>
-                    <p>
-                        Đừng quên ghé qua <strong>quầy Finger Food</strong> (bên phải sân khấu) để thưởng thức bánh ngọt và nước uống miễn phí, đồng thời chuẩn bị sẵn sàng cho <strong>khoảnh khắc biển đèn Flash</strong> hòa ca bài hát <em>"Mong Ước Kỷ Niệm Xưa"</em> nhé!
-                    </p>
-                </div>
-            </div>
-
-            <div class="thank-you-actions">
-                <a href="/" class="btn-primary-glow">Về Trang Chủ</a>
-                <a href="/#order-form" class="btn-secondary-outline">Gửi Thêm Bài Hát Khác</a>
-            </div>
         </div>
     </main>
 

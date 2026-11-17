@@ -3,11 +3,62 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Element selectors
+    // ==========================================
+    // 1. Dual-Mode Tabs Navigation Switcher
+    // ==========================================
+    const tabBtnOrder = document.getElementById('tabBtnOrder');
+    const tabBtnPerf = document.getElementById('tabBtnPerformance');
+    const panelOrder = document.getElementById('panelOrderForm');
+    const panelPerf = document.getElementById('panelPerformanceForm');
+
+    function switchModeTab(tabName) {
+        if (!panelOrder || !panelPerf) return;
+
+        if (tabName === 'performance') {
+            tabBtnOrder?.classList.remove('active');
+            tabBtnOrder?.setAttribute('aria-selected', 'false');
+            tabBtnPerf?.classList.add('active');
+            tabBtnPerf?.setAttribute('aria-selected', 'true');
+
+            panelOrder.classList.remove('active');
+            panelPerf.classList.add('active');
+            
+            // Update URL query string without reloading page
+            const newUrl = new URL(window.location.href);
+            newUrl.searchParams.set('tab', 'performance');
+            window.history.replaceState({}, '', newUrl.toString());
+        } else {
+            tabBtnPerf?.classList.remove('active');
+            tabBtnPerf?.setAttribute('aria-selected', 'false');
+            tabBtnOrder?.classList.add('active');
+            tabBtnOrder?.setAttribute('aria-selected', 'true');
+
+            panelPerf.classList.remove('active');
+            panelOrder.classList.add('active');
+
+            const newUrl = new URL(window.location.href);
+            newUrl.searchParams.delete('tab');
+            window.history.replaceState({}, '', newUrl.toString());
+        }
+    }
+
+    if (tabBtnOrder && tabBtnPerf) {
+        tabBtnOrder.addEventListener('click', () => switchModeTab('order'));
+        tabBtnPerf.addEventListener('click', () => switchModeTab('performance'));
+    }
+
+    // Check URL parameters for tab initial open
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('tab') === 'performance') {
+        switchModeTab('performance');
+    }
+
+    // ==========================================
+    // 2. Order Form Handlers
+    // ==========================================
     const orderForm = document.getElementById('radioOrderForm');
     const isAnonymousCheck = document.getElementById('isAnonymous');
     const senderNameInput = document.getElementById('senderName');
-    const senderNameGroup = document.getElementById('senderNameGroup');
     const letterContentArea = document.getElementById('letterContent');
     const charCountDisplay = document.getElementById('charCount');
     const songChips = document.querySelectorAll('.song-chip');
@@ -15,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const songArtistInput = document.getElementById('songArtist');
     const submitBtn = document.getElementById('submitBtn');
 
-    // 2. Character counter for Letter
+    // Character counter for Letter
     if (letterContentArea && charCountDisplay) {
         const updateCharCount = () => {
             const count = letterContentArea.value.length;
@@ -23,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (count < 15) {
                 charCountDisplay.style.color = '#dc2626';
             } else {
-                charCountDisplay.style.color = '#64748b';
+                charCountDisplay.style.color = '#7d4c2b';
             }
         };
 
@@ -31,15 +82,15 @@ document.addEventListener('DOMContentLoaded', () => {
         updateCharCount();
     }
 
-    // 3. Anonymous toggle handler
+    // Anonymous toggle handler
     if (isAnonymousCheck && senderNameInput) {
         const handleAnonymousToggle = () => {
             if (isAnonymousCheck.checked) {
                 senderNameInput.disabled = true;
                 senderNameInput.dataset.prevVal = senderNameInput.value;
                 senderNameInput.value = 'Một bạn sinh viên giấu tên';
-                senderNameInput.style.backgroundColor = '#f1f5f9';
-                senderNameInput.style.color = '#64748b';
+                senderNameInput.style.backgroundColor = '#f4efe8';
+                senderNameInput.style.color = '#7d4c2b';
             } else {
                 senderNameInput.disabled = false;
                 senderNameInput.value = senderNameInput.dataset.prevVal || '';
@@ -55,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 4. Quick pick song chips
+    // Quick pick song chips
     if (songChips && songChips.length > 0) {
         songChips.forEach(chip => {
             chip.addEventListener('click', () => {
@@ -65,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (songTitleInput && title) {
                     songTitleInput.value = title;
                     songTitleInput.style.transition = 'all 0.3s ease';
-                    songTitleInput.style.boxShadow = '0 0 0 3px rgba(16, 185, 129, 0.3)';
+                    songTitleInput.style.boxShadow = '0 0 0 3px rgba(184, 93, 56, 0.35)';
                     setTimeout(() => {
                         songTitleInput.style.boxShadow = '';
                     }, 800);
@@ -80,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 5. Client-side Form Validation & Submission
+    // Order form validation
     if (orderForm) {
         orderForm.addEventListener('submit', (e) => {
             let hasError = false;
@@ -121,7 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // If valid, show loading state on button
             if (submitBtn) {
                 const btnText = submitBtn.querySelector('.btn-text');
                 const btnSpinner = submitBtn.querySelector('.btn-spinner');
@@ -133,14 +183,68 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 6. Toast Notification Helper
+    // ==========================================
+    // 3. Performance Form Handlers & Validation
+    // ==========================================
+    const performanceForm = document.getElementById('performanceForm');
+    const perfSubmitBtn = document.getElementById('perfSubmitBtn');
+    const performerNameInput = document.getElementById('performerName');
+    const performerContactInput = document.getElementById('performerContact');
+    const perfSongTitleInput = document.getElementById('perfSongTitle');
+
+    if (performanceForm) {
+        performanceForm.addEventListener('submit', (e) => {
+            let hasError = false;
+            let errorMsg = '';
+
+            // Check performer name
+            if (!performerNameInput || performerNameInput.value.trim().length < 2) {
+                hasError = true;
+                errorMsg = 'Vui lòng nhập họ tên người biểu diễn hoặc tên ban nhóm của bạn.';
+                performerNameInput?.focus();
+            }
+
+            // Check contact phone/Zalo
+            if (!hasError && (!performerContactInput || performerContactInput.value.trim().length < 8)) {
+                hasError = true;
+                errorMsg = 'Vui lòng nhập số điện thoại hoặc Zalo để BTC liên hệ hẹn lịch soundcheck.';
+                performerContactInput?.focus();
+            }
+
+            // Check song title
+            if (!hasError && (!perfSongTitleInput || perfSongTitleInput.value.trim().length < 2)) {
+                hasError = true;
+                errorMsg = 'Vui lòng nhập tên bài hát bạn đăng ký biểu diễn giao lưu.';
+                perfSongTitleInput?.focus();
+            }
+
+            if (hasError) {
+                e.preventDefault();
+                showToast(errorMsg, 'error');
+                return;
+            }
+
+            if (perfSubmitBtn) {
+                const btnText = perfSubmitBtn.querySelector('.btn-text');
+                const btnSpinner = perfSubmitBtn.querySelector('.btn-spinner');
+                if (btnText) btnText.textContent = 'Đang gửi đăng ký tiết mục...';
+                if (btnSpinner) btnSpinner.style.display = 'inline-block';
+                perfSubmitBtn.disabled = true;
+                perfSubmitBtn.style.opacity = '0.75';
+            }
+        });
+    }
+
+    // ==========================================
+    // 4. Toast Notification Helper
+    // ==========================================
     function showToast(message, type = 'info') {
         const container = document.getElementById('toastContainer');
         if (!container) return;
 
         const toast = document.createElement('div');
         toast.className = `toast toast-${type}`;
-        toast.innerHTML = `<span>${type === 'error' ? '⚠️' : '🎵'}</span><span>${message}</span>`;
+        toast.innerHTML = `<span class="toast-icon">${type === 'error' ? '⚠️' : '🎵'}</span><span>${message}</span>`;
         container.appendChild(toast);
 
         setTimeout(() => {

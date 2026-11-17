@@ -14,4 +14,9 @@ router.post('/delete/:id', (req, res) => adminController.deleteOrder(req, res));
 // Export all orders to CSV
 router.get('/export/csv', (req, res) => adminController.exportCSV(req, res));
 
+// Performance Management Routes
+router.post('/performance/status/:id', (req, res) => adminController.updatePerformanceStatus(req, res));
+router.post('/performance/delete/:id', (req, res) => adminController.deletePerformance(req, res));
+router.get('/export/performances-csv', (req, res) => adminController.exportPerformancesCSV(req, res));
+
 module.exports = router;

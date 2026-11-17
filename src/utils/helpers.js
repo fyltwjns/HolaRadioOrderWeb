@@ -41,7 +41,48 @@ function getStatusBadge(status) {
     }
 }
 
+/**
+ * Map performance status code to Vietnamese label and badge class
+ * @param {string} status 
+ * @returns {{ label: string, className: string }}
+ */
+function getPerformanceStatusBadge(status) {
+    switch (status) {
+        case 'approved':
+            return { label: 'Đã duyệt / Xếp lịch', className: 'badge-selected' };
+        case 'completed':
+            return { label: 'Đã diễn xong', className: 'badge-played' };
+        case 'cancelled':
+            return { label: 'Đã hủy', className: 'badge-danger' };
+        case 'pending':
+        default:
+            return { label: 'Chờ duyệt', className: 'badge-pending' };
+    }
+}
+
+/**
+ * Map performance type to human-readable label
+ * @param {string} type 
+ * @returns {string}
+ */
+function getPerformanceTypeLabel(type) {
+    switch (type) {
+        case 'acoustic':
+            return 'Nhờ CLB đệm Acoustic';
+        case 'beat':
+            return 'Hát với Beat có sẵn';
+        case 'self_instrument':
+            return 'Tự đệm nhạc cụ cá nhân';
+        case 'band':
+            return 'Band nhạc / Nhóm riêng';
+        default:
+            return type || 'Giao lưu tự do';
+    }
+}
+
 module.exports = {
     formatDateVN,
-    getStatusBadge
+    getStatusBadge,
+    getPerformanceStatusBadge,
+    getPerformanceTypeLabel
 };
