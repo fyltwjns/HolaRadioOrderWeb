@@ -1,7 +1,7 @@
 # KỊCH BẢN CHƯƠNG TRÌNH GIAO LƯU ÂM NHẠC HOLA RADIO - TRI ÂN THẦY CÔ
 **Thời gian diễn ra:** 19h00 - 21h30 | Ngày 17/11/2026
 **Địa điểm:** Sân Ký túc xá B - C, Hòa Lạc
-**Đơn vị tổ chức:** CLB Nghệ thuật Đa Nghệ Đoàn - CLB Âm nhạc KTX B-C
+**Đơn vị tổ chức:** CLB Nghệ Thuật KTX B,C
 **Đối tượng tham dự:** Quý thầy cô giáo, Ban Quản lý KTX B-C (Cô Nguyễn Minh Huệ), cán bộ, người lao động và đông đảo sinh viên nội trú KTX B-C, KTX QG-HN04.
 
 ---
@@ -9,7 +9,7 @@
 ## 1. Mục Đích & Ý Nghĩa Chương Trình
 - Tạo không gian giao lưu âm nhạc ấm cúng, gần gũi, xóa nhòa khoảng cách giữa bục giảng và sinh viên.
 - Là nơi để sinh viên KTX gửi gắm những lời tri ân, tâm sự thầm kín, lời chúc mừng nhân ngày Nhà giáo Việt Nam 20/11 thông qua "Hòm thư online Hola Radio" (có thể ẩn danh hoặc công khai).
-- Ban nhạc (CLB Đa Nghệ Đoàn) biểu diễn các ca khúc được chính sinh viên và thầy cô order thông qua hệ thống web.
+- Ban nhạc (CLB Nghệ Thuật KTX B,C) biểu diễn các ca khúc được chính sinh viên và thầy cô order thông qua hệ thống web.
 
 ---
 
@@ -18,7 +18,7 @@
 | :--- | :--- | :--- |
 | **18h50** | Đón tiếp & Ổn định | Chào mừng thầy cô & sinh viên tại sân KTX B-C. |
 | **18h55** | Tiệc Finger Food | Mời thầy cô và các bạn dùng bánh ngọt & nước uống tại quầy finger food bên phải sân khấu. |
-| **19h00** | Tiết mục mở màn | Biểu diễn bài hát chủ đề học trò do CLB Đa Nghệ Đoàn thể hiện. |
+| **19h00** | Tiết mục mở màn | Biểu diễn bài hát chủ đề học trò do CLB Nghệ Thuật KTX B,C thể hiện. |
 | **19h05** | Tuyên bố lý do & Giới thiệu đại biểu | Giới thiệu Cô Nguyễn Minh Huệ (Trưởng BQL KTX B-C) và các đại biểu, cán bộ KTX. |
 | **19h10** | Giới thiệu Hòm thư online & Lá thư số 1 | MC đọc lá thư tâm tình số 1 của sinh viên. Ban nhạc biểu diễn ca khúc tương ứng theo order. |
 | **19h15** | Lá thư số 2 & Giao lưu âm nhạc | Đọc lá thư số 2, Band nhạc gợi ý và biểu diễn bài hát phù hợp. |
@@ -37,6 +37,6 @@
 - **Form Gửi Tâm Thư & Order:**
   1. *Thông tin người gửi:* Họ tên (hoặc tùy chọn Ẩn danh), Lớp/Phòng KTX, SĐT/Email liên hệ (tùy chọn).
   2. *Tâm thư tri ân:* Tên thầy cô/cán bộ gửi gắm, Tiêu đề, Nội dung tâm sự, Tùy chọn cho phép MC đọc trên sân khấu.
-  3. *Order bài hát:* Tên bài hát, Nghệ sĩ gốc, Ý nghĩa/lý do muốn nghe, Lời nhắn riêng gửi Ban nhạc (CLB Đa Nghệ Đoàn).
+  3. *Order bài hát:* Tên bài hát, Nghệ sĩ gốc, Ý nghĩa/lý do muốn nghe, Lời nhắn riêng gửi Ban nhạc (CLB Nghệ Thuật KTX B,C).
 - **Trang Quản trị (Admin / MC Dashboard):**
   - Giúp Ban tổ chức, MC và Ban nhạc dễ dàng theo dõi, lọc thư theo trạng thái (Mới, Đã chọn biểu diễn, Đã phát sóng), tìm kiếm và xuất dữ liệu danh sách để MC cầm kẹp trên sân khấu.
