@@ -14,13 +14,22 @@ class StorageService {
      * Ensure the storage directory and file exist (clean production state)
      */
     initStorage() {
-        const dir = path.dirname(this.filePath);
-        if (!fsSync.existsSync(dir)) {
-            fsSync.mkdirSync(dir, { recursive: true });
-        }
+        try {
+            const dir = path.dirname(this.filePath);
+            if (!fsSync.existsSync(dir)) {
+                fsSync.mkdirSync(dir, { recursive: true });
+            }
 
-        if (!fsSync.existsSync(this.filePath)) {
-            fsSync.writeFileSync(this.filePath, JSON.stringify([], null, 2), 'utf-8');
+            if (!fsSync.existsSync(this.filePath)) {
+                const seedPath = path.join(__dirname, '../../data/orders.json');
+                let initialData = '[]';
+                if (fsSync.existsSync(seedPath)) {
+                    initialData = fsSync.readFileSync(seedPath, 'utf-8');
+                }
+                fsSync.writeFileSync(this.filePath, initialData, 'utf-8');
+            }
+        } catch (err) {
+            console.error('Error initializing storage:', err);
         }
     }
 

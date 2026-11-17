@@ -599,9 +599,7 @@ a {
     background-color: #fff;
     border: 2px solid #cbd5e1;
     border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative;
     flex-shrink: 0;
     transition: var(--transition);
 }
@@ -616,11 +614,16 @@ a {
 }
 
 .checkmark:after {
-    content: "✓";
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
+    content: "";
+    position: absolute;
     display: none;
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 11px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
 }
 
 .custom-checkbox-container input:checked ~ .checkmark:after {

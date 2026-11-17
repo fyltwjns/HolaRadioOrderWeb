@@ -5,7 +5,10 @@ const PerformanceModel = require('../models/performanceModel');
 
 class PerformanceStorageService {
     constructor() {
-        this.filePath = path.join(__dirname, '../../data/performances.json');
+        const isVercel = Boolean(process.env.VERCEL);
+        this.filePath = isVercel
+            ? path.join('/tmp', 'performances.json')
+            : path.join(__dirname, '../../data/performances.json');
         this.initStorage();
     }
 
@@ -13,13 +16,22 @@ class PerformanceStorageService {
      * Ensure storage directory and file exist
      */
     initStorage() {
-        const dir = path.dirname(this.filePath);
-        if (!fsSync.existsSync(dir)) {
-            fsSync.mkdirSync(dir, { recursive: true });
-        }
+        try {
+            const dir = path.dirname(this.filePath);
+            if (!fsSync.existsSync(dir)) {
+                fsSync.mkdirSync(dir, { recursive: true });
+            }
 
-        if (!fsSync.existsSync(this.filePath)) {
-            fsSync.writeFileSync(this.filePath, JSON.stringify([], null, 2), 'utf-8');
+            if (!fsSync.existsSync(this.filePath)) {
+                const seedPath = path.join(__dirname, '../../data/performances.json');
+                let initialData = '[]';
+                if (fsSync.existsSync(seedPath)) {
+                    initialData = fsSync.readFileSync(seedPath, 'utf-8');
+                }
+                fsSync.writeFileSync(this.filePath, initialData, 'utf-8');
+            }
+        } catch (err) {
+            console.error('Error initializing performance storage:', err);
         }
     }
 
