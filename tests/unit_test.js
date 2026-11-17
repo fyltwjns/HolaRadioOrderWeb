@@ -87,7 +87,7 @@ async function runTests() {
         performerClass: 'P204 KTX B',
         performerContact: '0912345678',
         songTitle: 'Bài Học Đầu Tiên',
-        performanceType: 'beat',
+        performanceType: 'acoustic',
         techRequest: '1 Micro'
     });
     console.log('Saved performance ID:', savedPerf.id);
