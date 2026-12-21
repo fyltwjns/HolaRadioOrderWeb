@@ -5,15 +5,15 @@ const PerformanceModel = require('../models/performanceModel');
 const appConfig = require('../config/appConfig');
 const { getPerformanceTypeLabel } = require('../utils/helpers');
 
-const POPULAR_TEACHER_SONGS = [
-    { title: 'Mong Ước Kỷ Niệm Xưa', artist: 'Xuân Phương', tag: 'Kỷ niệm mái trường' },
-    { title: 'Bụi Phấn', artist: 'Vũ Hoàng - Lê Văn Lộc', tag: 'Tri ân kinh điển' },
-    { title: 'Người Thầy', artist: 'Nguyễn Nhất Huy', tag: 'Xúc động' },
-    { title: 'Bài Học Đầu Tiên', artist: 'Trương Xuân Mẫn', tag: 'Tuổi thơ' },
-    { title: 'Khi Tóc Thầy Bạc Trắng', artist: 'Trần Đức', tag: 'Biết ơn sâu sắc' },
-    { title: 'Nhớ Ơn Thầy Cô', artist: 'Nguyễn Ngọc Thiện', tag: 'Rộn ràng' },
-    { title: 'Con Đường Đến Trường', artist: 'Nguyễn Ngọc Thiện', tag: 'Thanh xuân KTX' },
-    { title: 'Thời Học Sinh', artist: 'Vũ Ngọc Bích', tag: 'Ký ức bạn bè' }
+const POPULAR_CHRISTMAS_SONGS = [
+    { title: 'Last Christmas', artist: 'Wham! (Acoustic Cover)', tag: 'Kinh điển Noel' },
+    { title: 'All I Want For Christmas Is You', artist: 'Mariah Carey', tag: 'Rộn ràng Giáng Sinh' },
+    { title: 'Mistletoe', artist: 'Justin Bieber', tag: 'Ngọt ngào Acoustic' },
+    { title: 'Hai Mùa Noel', artist: 'Nguyễn Vũ', tag: 'Hoài niệm ấm áp' },
+    { title: 'Snowman', artist: 'Sia', tag: 'Lãng mạn mùa đông' },
+    { title: 'Gió Đông', artist: 'Phạm Toàn Thắng', tag: 'Tâm trạng KTX' },
+    { title: 'Jingle Bell Rock', artist: 'Bobby Helms', tag: 'Sôi động sân khấu' },
+    { title: 'Giáng Sinh An Lành', artist: 'Acoustic KTX B,C', tag: 'Quây quần bạn bè' }
 ];
 
 class OrderController {
@@ -28,7 +28,7 @@ class OrderController {
             res.render('index', {
                 pageTitle: `${appConfig.appName} - Gửi Tâm Thư & Đăng Ký Giao Lưu Âm Nhạc`,
                 config: appConfig,
-                popularSongs: POPULAR_TEACHER_SONGS,
+                popularSongs: POPULAR_CHRISTMAS_SONGS,
                 stats,
                 perfStats,
                 activeTab: req.query?.tab || 'order',
@@ -65,7 +65,7 @@ class OrderController {
                 return res.status(400).render('index', {
                     pageTitle: `${appConfig.appName} - Gửi Tâm Thư & Order Bài Hát`,
                     config: appConfig,
-                    popularSongs: POPULAR_TEACHER_SONGS,
+                    popularSongs: POPULAR_CHRISTMAS_SONGS,
                     stats,
                     perfStats,
                     activeTab: 'order',
@@ -119,7 +119,7 @@ class OrderController {
                 return res.status(400).render('index', {
                     pageTitle: `${appConfig.appName} - Đăng Ký Giao Lưu Âm Nhạc`,
                     config: appConfig,
-                    popularSongs: POPULAR_TEACHER_SONGS,
+                    popularSongs: POPULAR_CHRISTMAS_SONGS,
                     stats,
                     perfStats,
                     activeTab: 'performance',

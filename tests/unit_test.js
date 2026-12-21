@@ -13,9 +13,9 @@ async function runTests() {
     const validOrder = new OrderModel({
         isAnonymous: false,
         senderName: 'Nguyễn Văn A',
-        recipientTeacher: 'Cô Minh Huệ',
-        letterContent: 'Em kính chúc cô luôn dồi dào sức khỏe và hạnh phúc!',
-        songTitle: 'Mong Ước Kỷ Niệm Xưa'
+        recipientTeacher: 'Phòng 304 KTX B',
+        letterContent: 'Chúc mọi người một mùa Giáng Sinh an lành và ấm áp bên nhau!',
+        songTitle: 'Last Christmas'
     });
     const validRes = validOrder.validate();
     console.log('Valid order is valid:', validRes.isValid);
@@ -38,7 +38,7 @@ async function runTests() {
         performerName: 'Ban nhạc Tầng 3 KTX B',
         performerClass: 'KTX B',
         performerContact: '0987654321',
-        songTitle: 'Cây Đàn Sinh Viên',
+        songTitle: 'Snowman',
         performanceType: 'acoustic'
     });
     const validPerfRes = validPerf.validate();
@@ -63,9 +63,9 @@ async function runTests() {
 
     const savedOrder = await storageService.addOrder({
         isAnonymous: true,
-        recipientTeacher: 'Thầy Dũng',
-        letterContent: 'Cảm ơn thầy vì những bài học quý giá trên giảng đường!',
-        songTitle: 'Người Thầy'
+        recipientTeacher: 'Bạn cùng bàn K19',
+        letterContent: 'Chúc cậu một mùa Noel thật nhiều niềm vui và qua môn xuất sắc!',
+        songTitle: 'Mistletoe'
     });
     console.log('Saved order ID:', savedOrder.id);
 
@@ -86,7 +86,7 @@ async function runTests() {
         performerName: 'Nguyễn Văn Test',
         performerClass: 'P204 KTX B',
         performerContact: '0912345678',
-        songTitle: 'Bài Học Đầu Tiên',
+        songTitle: 'All I Want For Christmas Is You',
         performanceType: 'acoustic',
         techRequest: '1 Micro'
     });

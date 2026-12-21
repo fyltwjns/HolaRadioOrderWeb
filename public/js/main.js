@@ -1,5 +1,5 @@
 /**
- * Client-side script for Hola Radio 20/11
+ * Client-side script for Hola Radio - Số 2: Giáng Sinh Noel
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (count < 15) {
                 charCountDisplay.style.color = '#dc2626';
             } else {
-                charCountDisplay.style.color = '#7d4c2b';
+                charCountDisplay.style.color = '#164230';
             }
         };
 
@@ -89,8 +89,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 senderNameInput.disabled = true;
                 senderNameInput.dataset.prevVal = senderNameInput.value;
                 senderNameInput.value = 'Một bạn sinh viên giấu tên';
-                senderNameInput.style.backgroundColor = '#f4efe8';
-                senderNameInput.style.color = '#7d4c2b';
+                senderNameInput.style.backgroundColor = '#f4ede3';
+                senderNameInput.style.color = '#9b1d26';
             } else {
                 senderNameInput.disabled = false;
                 senderNameInput.value = senderNameInput.dataset.prevVal || '';
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (songTitleInput && title) {
                     songTitleInput.value = title;
                     songTitleInput.style.transition = 'all 0.3s ease';
-                    songTitleInput.style.boxShadow = '0 0 0 3px rgba(184, 93, 56, 0.35)';
+                    songTitleInput.style.boxShadow = '0 0 0 3px rgba(155, 29, 38, 0.28)';
                     setTimeout(() => {
                         songTitleInput.style.boxShadow = '';
                     }, 800);
@@ -209,11 +209,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 senderNameInput.focus();
             }
 
-            // Check recipient teacher
+            // Check recipient
             const recipientInput = document.getElementById('recipientTeacher');
             if (!hasError && (!recipientInput.value || recipientInput.value.trim().length < 2)) {
                 hasError = true;
-                errorMsg = 'Vui lòng nhập tên thầy cô bạn muốn gửi gắm lời chúc 20/11.';
+                errorMsg = 'Vui lòng nhập tên người nhận bạn muốn gửi gắm lời chúc Giáng Sinh.';
                 recipientInput.focus();
             }
 

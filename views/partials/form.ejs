@@ -49,10 +49,10 @@
             <div class="form-header">
                 <span class="form-badge">
                     <img src="/images/logo-dnd.png" alt="Logo DnD" class="badge-dnd-logo">
-                    <span>HOLA RADIO</span>
+                    <span>HOLA RADIO • SỐ 2</span>
                 </span>
-                <h2 class="form-title">Gửi Tâm Thư & Order Bài Hát</h2>
-                <p class="form-subtitle">Hãy để những giai điệu thay lời tri ân sâu sắc nhất gửi tới thầy cô nhân ngày Nhà giáo Việt Nam.</p>
+                <h2 class="form-title">Gửi Tâm Thư &amp; Order Bài Hát</h2>
+                <p class="form-subtitle">Hãy để những giai điệu mùa đông thay lời chúc ấm áp gửi tới bạn bè, người thương và gia đình trong đêm Giáng Sinh.</p>
             </div>
 
             <% if (locals.errors && errors.length > 0) { %>
@@ -145,7 +145,7 @@
                                 id="senderContact" 
                                 name="senderContact" 
                                 class="form-input" 
-                                placeholder="Để BTC liên hệ tặng quà mini game hoặc finger food (Bảo mật tuyệt đối)"
+                                placeholder="Để BTC liên hệ tặng quà mini game Giáng Sinh hoặc trà ấm (Bảo mật tuyệt đối)"
                                 value="<%= (locals.formData && formData.senderContact) ? formData.senderContact : '' %>"
                                 autocomplete="tel"
                             />
@@ -153,7 +153,7 @@
                     </div>
                 </div>
 
-                <!-- TÂM THƯ GỬI TỚI THẦY CÔ -->
+                <!-- TÂM THƯ ĐÊM GIÁNG SINH -->
                 <div class="form-card">
                     <div class="form-card-header">
                         <div class="card-header-icon" aria-hidden="true">
@@ -162,15 +162,15 @@
                             </svg>
                         </div>
                         <div>
-                            <h3 class="card-title">Tâm Thư Gửi Tới Thầy Cô</h3>
-                            <p class="card-desc">Những lời chúc, kỷ niệm đáng nhớ hoặc lời cảm ơn chân thành từ đáy lòng bạn.</p>
+                            <h3 class="card-title">Tâm Thư Đêm Giáng Sinh</h3>
+                            <p class="card-desc">Những lời chúc an lành, kỷ niệm đáng nhớ hay lời nhắn thầm kín từ đáy lòng bạn.</p>
                         </div>
                     </div>
 
                     <div class="form-card-body">
                         <div class="grid-2-cols">
                             <div class="form-group">
-                                <label for="recipientTeacher" class="form-label">Kính gửi Thầy/Cô <span class="required-star">*</span></label>
+                                <label for="recipientTeacher" class="form-label">Người nhận lời chúc <span class="required-star">*</span></label>
                                 <input 
                                     type="text" 
                                     id="recipientTeacher" 
@@ -178,7 +178,7 @@
                                     class="form-input" 
                                     required
                                     aria-required="true"
-                                    placeholder="Ví dụ: Cô Nguyễn Minh Huệ, Thầy Nam, hay Toàn thể Thầy Cô..."
+                                    placeholder="Ví dụ: Phòng 304 KTX B, Người thương K19, Bố Mẹ..."
                                     value="<%= (locals.formData && formData.recipientTeacher) ? formData.recipientTeacher : '' %>"
                                 />
                             </div>
@@ -190,7 +190,7 @@
                                     id="letterTitle" 
                                     name="letterTitle" 
                                     class="form-input" 
-                                    placeholder="Ví dụ: Lời cảm ơn từ một sinh viên xa nhà"
+                                    placeholder="Ví dụ: Gửi người khiến mùa đông Hòa Lạc bớt lạnh"
                                     value="<%= (locals.formData && formData.letterTitle) ? formData.letterTitle : '' %>"
                                 />
                             </div>
@@ -208,7 +208,7 @@
                                 class="form-textarea" 
                                 required
                                 aria-required="true"
-                                placeholder="Chia sẻ những kỷ niệm xúc động, lời tri ân sâu sắc hoặc lời chúc ý nghĩa nhất mà bạn muốn gửi tới thầy cô nhân ngày Nhà giáo Việt Nam..."
+                                placeholder="Chia sẻ những kỷ niệm KTX đáng nhớ, lời chúc Giáng Sinh ấm áp, hoặc tâm sự gửi tới bạn bè, người thương, gia đình..."
                             ><%= (locals.formData && formData.letterContent) ? formData.letterContent : '' %></textarea>
                         </div>
 
@@ -224,7 +224,7 @@
                                 />
                                 <span class="checkmark"></span>
                                 <span class="checkbox-label-text">
-                                    <strong>Đồng ý để MC đọc bức thư này trên sân khấu KTX B-C</strong> trong đêm nhạc (Sẽ tạo bất ngờ cho thầy cô).
+                                    <strong>Đồng ý để MC đọc bức thư này trên sân khấu KTX B-C</strong> trong đêm nhạc Giáng Sinh (Sẽ tạo bất ngờ thật ấm áp cho người nhận).
                                 </span>
                             </label>
                         </div>
@@ -248,9 +248,9 @@
                     </div>
 
                     <div class="form-card-body">
-                        <!-- Gợi ý chọn nhanh các ca khúc 20/11 quen thuộc -->
+                        <!-- Gợi ý chọn nhanh các ca khúc Giáng Sinh & Mùa Đông -->
                         <div class="song-quick-picks">
-                            <span class="quick-pick-title">Gợi ý bài hát tri ân & tuổi học trò (Bấm để điền nhanh):</span>
+                            <span class="quick-pick-title">Gợi ý ca khúc Giáng Sinh &amp; Mùa Đông ấm áp (Bấm để điền nhanh):</span>
                             <div class="song-chips-wrap" role="group" aria-label="Danh sách gợi ý bài hát">
                                 <% if (locals.popularSongs && popularSongs.length > 0) { %>
                                     <% popularSongs.forEach(function(song) { %>
@@ -284,7 +284,7 @@
                                     class="form-input" 
                                     required
                                     aria-required="true"
-                                    placeholder="Ví dụ: Mong Ước Kỷ Niệm Xưa, Người Thầy..."
+                                    placeholder="Ví dụ: Last Christmas, Mistletoe, Hai Mùa Noel..."
                                     value="<%= (locals.formData && formData.songTitle) ? formData.songTitle : '' %>"
                                 />
                             </div>
@@ -296,7 +296,7 @@
                                     id="songArtist" 
                                     name="songArtist" 
                                     class="form-input" 
-                                    placeholder="Ví dụ: Tam ca 3A, Cẩm Ly..."
+                                    placeholder="Ví dụ: Wham!, Justin Bieber, Sia..."
                                     value="<%= (locals.formData && formData.songArtist) ? formData.songArtist : '' %>"
                                 />
                             </div>
@@ -309,7 +309,7 @@
                                 id="songMeaning" 
                                 name="songMeaning" 
                                 class="form-input" 
-                                placeholder="Ví dụ: Bài hát này nhắc em nhớ về những tiết học ấm áp của cô..."
+                                placeholder="Ví dụ: Giai điệu nhắc mình nhớ mùa Noel đầu tiên cùng hội bạn ở Hòa Lạc..."
                                 value="<%= (locals.formData && formData.songMeaning) ? formData.songMeaning : '' %>"
                             />
                         </div>
@@ -366,10 +366,10 @@
             <div class="form-header">
                 <span class="form-badge">
                     <img src="/images/logo-dnd.png" alt="Logo DnD" class="badge-dnd-logo">
-                    <span>SÂN KHẤU OPEN MIC</span>
+                    <span>SÂN KHẤU OPEN MIC NOEL</span>
                 </span>
                 <h2 class="form-title">Đăng Ký Giao Lưu Âm Nhạc Sân Khấu</h2>
-                <p class="form-subtitle">Tỏa sáng trên sân khấu đêm nhạc tri ân 20/11 tại Sân KTX B - C. Hãy mang giọng hát và đam mê âm nhạc của bạn đến với đêm hội!</p>
+                <p class="form-subtitle">Tỏa sáng trên sân khấu đêm nhạc Giáng Sinh tại Sân KTX B - C. Hãy mang giọng hát và hơi ấm âm nhạc của bạn đến với đêm hội!</p>
             </div>
 
             <% if (locals.perfErrors && perfErrors.length > 0) { %>
@@ -522,7 +522,7 @@
                                     class="form-input" 
                                     required
                                     aria-required="true"
-                                    placeholder="Ví dụ: Cây Đàn Sinh Viên, Đi Để Trở Về, Người Thầy..."
+                                    placeholder="Ví dụ: Last Christmas, Snowman, Gió Đông..."
                                     value="<%= (locals.perfFormData && perfFormData.songTitle) ? perfFormData.songTitle : '' %>"
                                 />
                             </div>
@@ -650,7 +650,7 @@
                             <circle cx="12" cy="12" r="10"/>
                             <polyline points="12 6 12 12 16 14"/>
                         </svg>
-                        BTC sẽ liên hệ qua SĐT/Zalo để tổng duyệt âm thanh lúc 18h30 ngày 17/11 tại Sân KTX B - C!
+                        BTC sẽ liên hệ qua SĐT/Zalo để tổng duyệt âm thanh lúc 18h30 ngày 23/12 tại Sân KTX B - C!
                     </p>
                 </div>
             </form>

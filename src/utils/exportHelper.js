@@ -16,7 +16,7 @@ function exportOrdersToCSV(orders) {
         'Người gửi',
         'Lớp / KTX',
         'Liên hệ',
-        'Thầy Cô kính gửi',
+        'Người nhận lời chúc',
         'Tiêu đề tâm thư',
         'Nội dung tâm thư',
         'Cho phép MC đọc',

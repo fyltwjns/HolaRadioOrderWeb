@@ -40,7 +40,7 @@ class AdminController {
             }
 
             res.render('admin', {
-                pageTitle: 'Quản Trị Hola Radio - Tâm Thư & Đăng Ký Giao Lưu',
+                pageTitle: 'Quản Trị Hola Radio Số 2 (Giáng Sinh) - Tâm Thư & Giao Lưu',
                 config: appConfig,
                 activeTab: tab,
                 orders,
@@ -153,7 +153,7 @@ class AdminController {
         try {
             const orders = await storageService.getAllOrders();
             const csv = exportOrdersToCSV(orders);
-            const filename = `HolaRadio_TamThu_OrderBaiHat_2011_${new Date().toISOString().slice(0, 10)}.csv`;
+            const filename = `HolaRadio_TamThu_GiangSinh_Noel_${new Date().toISOString().slice(0, 10)}.csv`;
 
             res.setHeader('Content-Type', 'text/csv; charset=utf-8');
             res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);

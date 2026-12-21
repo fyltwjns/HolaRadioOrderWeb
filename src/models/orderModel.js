@@ -15,8 +15,8 @@ class OrderModel {
         this.senderClass = (data.senderClass || '').trim(); // Room KTX or Class/Department
         this.senderContact = (data.senderContact || '').trim(); // Optional phone/email for organizer contact
         
-        // Letter to Teachers (Tâm thư gửi Thầy Cô)
-        this.recipientTeacher = (data.recipientTeacher || '').trim(); // Tên Thầy Cô kính gửi
+        // Letter Recipient (Người nhận lời chúc Giáng Sinh)
+        this.recipientTeacher = (data.recipientTeacher || data.recipient || '').trim(); // Tên người nhận lời chúc (bạn bè, người thương, gia đình...)
         this.letterTitle = (data.letterTitle || '').trim(); // Tiêu đề bức thư
         this.letterContent = (data.letterContent || '').trim(); // Nội dung tâm thư
         this.allowBroadcast = Boolean(data.allowBroadcast === true || data.allowBroadcast === 'true' || data.allowBroadcast === 'on'); // MC được đọc trên sân khấu
@@ -45,7 +45,7 @@ class OrderModel {
         }
 
         if (!this.recipientTeacher || this.recipientTeacher.length < 2) {
-            errors.push('Vui lòng nhập tên thầy/cô hoặc tập thể thầy cô bạn muốn gửi gắm.');
+            errors.push('Vui lòng nhập tên người nhận (bạn bè, người thương, gia đình hoặc tập thể) bạn muốn gửi gắm.');
         }
 
         if (!this.letterContent || this.letterContent.length < 15) {

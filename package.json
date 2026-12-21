@@ -1,7 +1,7 @@
 {
   "name": "hola-radio-order-web",
   "version": "1.0.0",
-  "description": "Nền tảng web gửi tâm thư tri ân Thầy Cô ngày 20/11 và order bài hát cho Ban nhạc CLB Nghệ Thuật KTX B,C",
+  "description": "Nền tảng web gửi tâm thư Giáng Sinh, order bài hát và đăng ký giao lưu âm nhạc Số thứ 2 của CLB Nghệ Thuật KTX B,C",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
@@ -10,8 +10,8 @@
   },
   "keywords": [
     "hola-radio",
-    "20-11",
-    "tri-an-thay-co",
+    "giang-sinh",
+    "noel-2026",
     "song-order",
     "music-request",
     "nodejs",

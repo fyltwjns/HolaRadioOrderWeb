@@ -7,16 +7,18 @@ const defaultDataPath = isVercel
     : path.join(__dirname, '../../data/orders.json');
 
 const appConfig = {
-    appName: 'Hola Radio - Tri Ân Thầy Cô 20/11',
-    eventTitle: 'Đêm Giao Lưu Âm Nhạc & Tri Ân Thầy Cô',
+    appName: 'Hola Radio • Số 2: Giáng Sinh Ấm Áp',
+    eventTitle: 'Đêm Giao Lưu Âm Nhạc & Hòm Thư Giáng Sinh',
     organizer: 'CLB Nghệ Thuật KTX B,C',
-    eventDate: '17/11/2026',
+    eventDate: '23/12/2026',
+    eventTime: '19h00',
+    soundcheckTime: '18h30',
     eventLocation: 'Sân Ký túc xá B - C, Hòa Lạc',
     port: process.env.PORT || 3000,
     nodeEnv: process.env.NODE_ENV || 'development',
     dataPath: defaultDataPath,
     isVercel,
-    adminSecret: process.env.ADMIN_SECRET || 'holaradio2011'
+    adminSecret: process.env.ADMIN_SECRET || 'holaradio2012'
 };
 
 module.exports = appConfig;
