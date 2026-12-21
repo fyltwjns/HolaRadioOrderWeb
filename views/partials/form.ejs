@@ -192,32 +192,18 @@
                         </div>
                     </div>
 
-                    <div class="grid-2-cols mt-3">
-                        <div class="form-group">
-                            <label for="songTitle" class="form-label">Tên bài hát bạn muốn order <span class="required-star">*</span></label>
-                            <input 
-                                type="text" 
-                                id="songTitle" 
-                                name="songTitle" 
-                                class="form-input" 
-                                required
-                                aria-required="true"
-                                placeholder="Ví dụ: Last Christmas, Mistletoe, Hai Mùa Noel..."
-                                value="<%= (locals.formData && formData.songTitle) ? formData.songTitle : '' %>"
-                            />
-                        </div>
-
-                        <div class="form-group">
-                            <label for="songArtist" class="form-label">Ca sĩ / Nghệ sĩ gốc thể hiện</label>
-                            <input 
-                                type="text" 
-                                id="songArtist" 
-                                name="songArtist" 
-                                class="form-input" 
-                                placeholder="Ví dụ: Wham!, Justin Bieber, Sia..."
-                                value="<%= (locals.formData && formData.songArtist) ? formData.songArtist : '' %>"
-                            />
-                        </div>
+                    <div class="form-group mt-3">
+                        <label for="songTitle" class="form-label">Tên bài hát bạn muốn order <span class="required-star">*</span></label>
+                        <input 
+                            type="text" 
+                            id="songTitle" 
+                            name="songTitle" 
+                            class="form-input" 
+                            required
+                            aria-required="true"
+                            placeholder="Ví dụ: Last Christmas, Mistletoe, Hai Mùa Noel..."
+                            value="<%= (locals.formData && formData.songTitle) ? formData.songTitle : '' %>"
+                        />
                     </div>
 
                     <div class="form-group mt-3">
@@ -268,31 +254,16 @@
                     </div>
 
                     <div id="performanceFieldsPanel" class="perf-optional-panel" style="<%= wantPerformChecked ? '' : 'display: none;' %>">
-                        <div class="grid-2-cols">
-                            <div class="form-group">
-                                <label for="perfPerformerName" class="form-label">Tên người / nhóm biểu diễn trên sân khấu</label>
-                                <input 
-                                    type="text" 
-                                    id="perfPerformerName" 
-                                    name="perfPerformerName" 
-                                    class="form-input" 
-                                    placeholder="Bỏ trống sẽ lấy tên người gửi phía trên (nếu không ẩn danh)"
-                                    value="<%= (locals.formData && formData.perfPerformerName) ? formData.perfPerformerName : '' %>"
-                                />
-                            </div>
-
-                            <div class="form-group">
-                                <label for="perfPerformerContact" class="form-label">Số điện thoại / Zalo hẹn soundcheck <span class="required-star">*</span></label>
-                                <input 
-                                    type="text" 
-                                    id="perfPerformerContact" 
-                                    name="perfPerformerContact" 
-                                    class="form-input" 
-                                    placeholder="Ví dụ: 0912 345 678 (Để test mic lúc 18h30)"
-                                    value="<%= (locals.formData && formData.perfPerformerContact) ? formData.perfPerformerContact : '' %>"
-                                    autocomplete="tel"
-                                />
-                            </div>
+                        <div class="form-group">
+                            <label for="perfPerformerName" class="form-label">Tên người / nhóm biểu diễn trên sân khấu</label>
+                            <input 
+                                type="text" 
+                                id="perfPerformerName" 
+                                name="perfPerformerName" 
+                                class="form-input" 
+                                placeholder="Bỏ trống sẽ lấy tên người gửi phía trên (nếu không ẩn danh)"
+                                value="<%= (locals.formData && formData.perfPerformerName) ? formData.perfPerformerName : '' %>"
+                            />
                         </div>
 
                         <div class="form-group mt-3">
@@ -315,15 +286,6 @@
                                         <%= (locals.formData && formData.perfMemberCount === 'duo') ? 'checked' : '' %>
                                     >
                                     <span class="pill-badge">Song ca / Tam ca</span>
-                                </label>
-                                <label class="radio-pill-item">
-                                    <input 
-                                        type="radio" 
-                                        name="perfMemberCount" 
-                                        value="group"
-                                        <%= (locals.formData && formData.perfMemberCount === 'group') ? 'checked' : '' %>
-                                    >
-                                    <span class="pill-badge">Nhóm nhạc / Band</span>
                                 </label>
                             </div>
                         </div>
@@ -398,44 +360,6 @@
                                     </div>
                                 </label>
                             </div>
-                        </div>
-
-                        <div class="grid-2-cols mt-3">
-                            <div class="form-group">
-                                <label for="perfTechRequest" class="form-label">Yêu cầu kỹ thuật &amp; âm thanh</label>
-                                <input 
-                                    type="text" 
-                                    id="perfTechRequest" 
-                                    name="perfTechRequest" 
-                                    class="form-input" 
-                                    placeholder="Ví dụ: Cần 2 Micro không dây, 1 Jack Guitar 6.5mm..."
-                                    value="<%= (locals.formData && formData.perfTechRequest) ? formData.perfTechRequest : '' %>"
-                                />
-                            </div>
-
-                            <div class="form-group">
-                                <label for="perfSampleLink" class="form-label">Link bản thu thử / Demo <span class="optional-tag">(Nếu có)</span></label>
-                                <input 
-                                    type="text" 
-                                    inputmode="url"
-                                    id="perfSampleLink" 
-                                    name="perfSampleLink" 
-                                    class="form-input" 
-                                    placeholder="Link Google Drive, YouTube hoặc SoundCloud..."
-                                    value="<%= (locals.formData && formData.perfSampleLink) ? formData.perfSampleLink : '' %>"
-                                />
-                            </div>
-                        </div>
-
-                        <div class="form-group mt-3">
-                            <label for="perfNote" class="form-label">Lời nhắn thêm &amp; khung giờ diễn mong muốn</label>
-                            <textarea 
-                                id="perfNote" 
-                                name="perfNote" 
-                                rows="2" 
-                                class="form-textarea perf-mini-textarea" 
-                                placeholder="Ví dụ: Nhóm em mong muốn biểu diễn vào khoảng 20h15 - 20h45..."
-                            ><%= (locals.formData && formData.perfNote) ? formData.perfNote : '' %></textarea>
                         </div>
                     </div>
                 </div>

@@ -44,10 +44,12 @@
                                 <span class="summary-label">Người / Nhóm diễn:</span>
                                 <span class="summary-val highlight"><%= performance.performerName %> <%= performance.performerClass ? `(${performance.performerClass})` : '' %></span>
                             </div>
-                            <div class="summary-item">
-                                <span class="summary-label">Số điện thoại / Zalo:</span>
-                                <span class="summary-val"><%= performance.performerContact %></span>
-                            </div>
+                            <% if (performance.performerContact) { %>
+                                <div class="summary-item">
+                                    <span class="summary-label">Số điện thoại / Zalo:</span>
+                                    <span class="summary-val"><%= performance.performerContact %></span>
+                                </div>
+                            <% } %>
                             <div class="summary-item">
                                 <span class="summary-label">Bài hát đăng ký:</span>
                                 <span class="summary-val song-name"><%= performance.songTitle %> <%= performance.songArtist ? `(${performance.songArtist})` : '' %></span>
@@ -159,10 +161,12 @@
                                 <span class="summary-label">Người / Nhóm diễn:</span>
                                 <span class="summary-val highlight"><%= performance.performerName %></span>
                             </div>
-                            <div class="summary-item">
-                                <span class="summary-label">Số điện thoại / Zalo:</span>
-                                <span class="summary-val"><%= performance.performerContact %></span>
-                            </div>
+                            <% if (performance.performerContact) { %>
+                                <div class="summary-item">
+                                    <span class="summary-label">Số điện thoại / Zalo:</span>
+                                    <span class="summary-val"><%= performance.performerContact %></span>
+                                </div>
+                            <% } %>
                             <div class="summary-item">
                                 <span class="summary-label">Bài hát đăng ký:</span>
                                 <span class="summary-val song-name"><%= performance.songTitle %> <%= performance.songArtist ? `(${performance.songArtist})` : '' %></span>

@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const wantPerformCheck = document.getElementById('wantPerform');
     const perfFieldsPanel = document.getElementById('performanceFieldsPanel');
     const perfPerformerNameInput = document.getElementById('perfPerformerName');
-    const perfPerformerContactInput = document.getElementById('perfPerformerContact');
     const perfSongTitleInput = document.getElementById('perfSongTitle');
     const submitBtn = document.getElementById('submitBtn');
 
@@ -223,13 +222,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     hasError = true;
                     errorMsg = 'Vui lòng nhập tên người / nhóm biểu diễn giao lưu trên sân khấu.';
                     perfPerformerNameInput?.focus();
-                }
-
-                const resolvedPerfContact = (perfPerformerContactInput?.value || '').trim();
-                if (!hasError && resolvedPerfContact.length < 8) {
-                    hasError = true;
-                    errorMsg = 'Vui lòng nhập số điện thoại hoặc Zalo để BTC hẹn giờ soundcheck.';
-                    perfPerformerContactInput?.focus();
                 }
 
                 const resolvedPerfSong = (perfSongTitleInput?.value || '').trim()

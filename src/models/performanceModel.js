@@ -40,10 +40,6 @@ class PerformanceModel {
             errors.push('Vui lòng nhập họ tên người biểu diễn hoặc tên nhóm của bạn.');
         }
 
-        if (!this.performerContact || this.performerContact.length < 8) {
-            errors.push('Vui lòng nhập số điện thoại hoặc Zalo để Ban Tổ Chức liên hệ soundcheck tiết mục.');
-        }
-
         if (!this.songTitle || this.songTitle.length < 2) {
             errors.push('Vui lòng nhập tên bài hát bạn đăng ký biểu diễn giao lưu.');
         }
