@@ -22,6 +22,7 @@ class OrderController {
      */
     async renderIndex(req, res) {
         try {
+            res.set?.('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
             const stats = await storageService.getStatistics();
             const perfStats = await performanceStorageService.getStatistics();
 
@@ -235,6 +236,7 @@ class OrderController {
      */
     async getStats(req, res) {
         try {
+            res.set?.('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
             const stats = await storageService.getStatistics();
             const perfStats = await performanceStorageService.getStatistics();
             res.json({ orders: stats, performances: perfStats });

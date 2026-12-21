@@ -10,6 +10,7 @@ class AdminController {
      */
     async renderAdmin(req, res) {
         try {
+            res.set?.('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
             const { tab = 'orders', status = 'all', search = '' } = req.query || {};
             let orders = await storageService.getAllOrders();
             let performances = await performanceStorageService.getAllPerformances();

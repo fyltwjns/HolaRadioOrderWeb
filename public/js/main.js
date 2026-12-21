@@ -4,6 +4,32 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
+    // 0. Live Stats Hydration (avoid stale cache / bfcache)
+    // ==========================================
+    const statTotalEl = document.getElementById('stat-total');
+    const statPerfEl = document.getElementById('stat-perf');
+
+    async function refreshLiveStats() {
+        if (!statTotalEl && !statPerfEl) return;
+        try {
+            const response = await fetch('/api/stats', { cache: 'no-store' });
+            if (!response.ok) return;
+            const data = await response.json();
+            if (statTotalEl && data?.orders && typeof data.orders.total === 'number') {
+                statTotalEl.textContent = data.orders.total;
+            }
+            if (statPerfEl && data?.performances && typeof data.performances.total === 'number') {
+                statPerfEl.textContent = data.performances.total;
+            }
+        } catch (err) {
+            console.warn('Could not refresh live stats:', err);
+        }
+    }
+
+    refreshLiveStats();
+    window.addEventListener('pageshow', refreshLiveStats);
+
+    // ==========================================
     // 1. Optional Stage Performance Toggle
     // ==========================================
     const wantPerformCheck = document.getElementById('wantPerform');

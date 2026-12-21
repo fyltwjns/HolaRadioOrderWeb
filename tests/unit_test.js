@@ -134,6 +134,22 @@ async function runTests() {
     if (!combinedPayload || !combinedPayload.orderId || !combinedPayload.perfId) {
         throw new Error('Combined Order + Optional Performance submission failed');
     }
+
+    // Verify real stats increment when combined submission is saved
+    let liveStats = null;
+    await orderController.getStats(
+        {},
+        {
+            set: () => {},
+            json: (data) => { liveStats = data; },
+            status: () => ({ json: () => {} })
+        }
+    );
+    if (!liveStats || liveStats.orders.total !== stats.total + 1 || liveStats.performances.total !== perfStats.total + 1) {
+        throw new Error('Live stats failed to increment on real combined submission');
+    }
+    console.log('Verified real-time stats increment -> orders:', liveStats.orders.total, 'performances:', liveStats.performances.total);
+
     await storageService.deleteOrder(combinedPayload.orderId);
     await performanceStorageService.deletePerformance(combinedPayload.perfId);
     console.log('Cleaned up combined test records.');
