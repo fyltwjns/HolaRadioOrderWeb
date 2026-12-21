@@ -2063,17 +2063,6 @@ a {
     padding: 28px;
 }
 
-.unified-section-label {
-    font-family: var(--font-heading);
-    font-size: 1.08rem;
-    font-weight: 700;
-    color: var(--text-main);
-    margin-bottom: 14px;
-}
-
-.glass-divider {
-    border: none;
-    height: 1px;
-    background: rgba(35, 26, 24, 0.08);
-    margin: 26px 0;
+.unified-section + .unified-section {
+    margin-top: 22px;
 }
