@@ -4,53 +4,46 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
-    // 1. Dual-Mode Tabs Navigation Switcher
+    // 1. Optional Stage Performance Toggle
     // ==========================================
-    const tabBtnOrder = document.getElementById('tabBtnOrder');
-    const tabBtnPerf = document.getElementById('tabBtnPerformance');
-    const panelOrder = document.getElementById('panelOrderForm');
-    const panelPerf = document.getElementById('panelPerformanceForm');
+    const wantPerformCheck = document.getElementById('wantPerform');
+    const perfFieldsPanel = document.getElementById('performanceFieldsPanel');
+    const perfPerformerNameInput = document.getElementById('perfPerformerName');
+    const perfPerformerContactInput = document.getElementById('perfPerformerContact');
+    const perfSongTitleInput = document.getElementById('perfSongTitle');
+    const senderContactInput = document.getElementById('senderContact');
+    const submitBtn = document.getElementById('submitBtn');
 
-    function switchModeTab(tabName) {
-        if (!panelOrder || !panelPerf) return;
+    function syncPerformanceToggle() {
+        if (!wantPerformCheck || !perfFieldsPanel) return;
+        const checked = wantPerformCheck.checked;
+        perfFieldsPanel.style.display = checked ? 'block' : 'none';
 
-        if (tabName === 'performance') {
-            tabBtnOrder?.classList.remove('active');
-            tabBtnOrder?.setAttribute('aria-selected', 'false');
-            tabBtnPerf?.classList.add('active');
-            tabBtnPerf?.setAttribute('aria-selected', 'true');
+        if (checked && perfPerformerContactInput && !perfPerformerContactInput.value.trim() && senderContactInput) {
+            const topContact = senderContactInput.value.trim();
+            if (topContact.length >= 8) {
+                perfPerformerContactInput.value = topContact;
+            }
+        }
 
-            panelOrder.classList.remove('active');
-            panelPerf.classList.add('active');
-            
-            // Update URL query string without reloading page
-            const newUrl = new URL(window.location.href);
-            newUrl.searchParams.set('tab', 'performance');
-            window.history.replaceState({}, '', newUrl.toString());
-        } else {
-            tabBtnPerf?.classList.remove('active');
-            tabBtnPerf?.setAttribute('aria-selected', 'false');
-            tabBtnOrder?.classList.add('active');
-            tabBtnOrder?.setAttribute('aria-selected', 'true');
-
-            panelPerf.classList.remove('active');
-            panelOrder.classList.add('active');
-
-            const newUrl = new URL(window.location.href);
-            newUrl.searchParams.delete('tab');
-            window.history.replaceState({}, '', newUrl.toString());
+        if (submitBtn) {
+            const btnText = submitBtn.querySelector('.btn-text');
+            if (btnText) {
+                btnText.textContent = checked
+                    ? 'Gửi Tâm Thư & Đăng Ký Giao Lưu'
+                    : 'Gửi Tâm Thư & Order Bài Hát';
+            }
         }
     }
 
-    if (tabBtnOrder && tabBtnPerf) {
-        tabBtnOrder.addEventListener('click', () => switchModeTab('order'));
-        tabBtnPerf.addEventListener('click', () => switchModeTab('performance'));
-    }
+    if (wantPerformCheck) {
+        wantPerformCheck.addEventListener('change', syncPerformanceToggle);
 
-    // Check URL parameters for tab initial open
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('tab') === 'performance') {
-        switchModeTab('performance');
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('tab') === 'performance' || window.location.hash === '#performance-section') {
+            wantPerformCheck.checked = true;
+        }
+        syncPerformanceToggle();
     }
 
     // ==========================================
@@ -64,7 +57,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const songChips = document.querySelectorAll('.song-chip');
     const songTitleInput = document.getElementById('songTitle');
     const songArtistInput = document.getElementById('songArtist');
-    const submitBtn = document.getElementById('submitBtn');
 
     // Character counter for Letter
     if (letterContentArea && charCountDisplay) {
@@ -89,13 +81,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 senderNameInput.disabled = true;
                 senderNameInput.dataset.prevVal = senderNameInput.value;
                 senderNameInput.value = 'Một bạn sinh viên giấu tên';
-                senderNameInput.style.backgroundColor = '#f4ede3';
+                senderNameInput.style.backgroundColor = 'rgba(255, 255, 255, 0.22)';
                 senderNameInput.style.color = '#9b1d26';
             } else {
                 senderNameInput.disabled = false;
                 senderNameInput.value = senderNameInput.dataset.prevVal || '';
-                senderNameInput.style.backgroundColor = '#ffffff';
-                senderNameInput.style.color = '#23272e';
+                senderNameInput.style.backgroundColor = 'rgba(255, 255, 255, 0.42)';
+                senderNameInput.style.color = '#231a18';
                 senderNameInput.focus();
             }
         };
@@ -231,43 +223,31 @@ document.addEventListener('DOMContentLoaded', () => {
                 songTitleInput.focus();
             }
 
-            return { hasError, errorMsg };
-        });
-    }
+            // Check optional performance registration fields if checked
+            if (!hasError && wantPerformCheck && wantPerformCheck.checked) {
+                const resolvedPerfName = (perfPerformerNameInput?.value || '').trim()
+                    || (!isAnonymousCheck?.checked ? (senderNameInput?.value || '').trim() : '');
+                if (resolvedPerfName.length < 2) {
+                    hasError = true;
+                    errorMsg = 'Vui lòng nhập tên người / nhóm biểu diễn giao lưu trên sân khấu.';
+                    perfPerformerNameInput?.focus();
+                }
 
-    // ==========================================
-    // 3. Performance Form Handlers & Validation
-    // ==========================================
-    const performanceForm = document.getElementById('performanceForm');
-    const perfSubmitBtn = document.getElementById('perfSubmitBtn');
-    const performerNameInput = document.getElementById('performerName');
-    const performerContactInput = document.getElementById('performerContact');
-    const perfSongTitleInput = document.getElementById('perfSongTitle');
+                const resolvedPerfContact = (perfPerformerContactInput?.value || '').trim()
+                    || (senderContactInput?.value || '').trim();
+                if (!hasError && resolvedPerfContact.length < 8) {
+                    hasError = true;
+                    errorMsg = 'Vui lòng nhập số điện thoại hoặc Zalo để BTC hẹn giờ soundcheck.';
+                    perfPerformerContactInput?.focus();
+                }
 
-    if (performanceForm) {
-        handleFormSubmitWithAjax(performanceForm, perfSubmitBtn, 'Đang gửi đăng ký tiết mục...', () => {
-            let hasError = false;
-            let errorMsg = '';
-
-            // Check performer name
-            if (!performerNameInput || performerNameInput.value.trim().length < 2) {
-                hasError = true;
-                errorMsg = 'Vui lòng nhập họ tên người biểu diễn hoặc tên ban nhóm của bạn.';
-                performerNameInput?.focus();
-            }
-
-            // Check contact phone/Zalo
-            if (!hasError && (!performerContactInput || performerContactInput.value.trim().length < 8)) {
-                hasError = true;
-                errorMsg = 'Vui lòng nhập số điện thoại hoặc Zalo để BTC liên hệ hẹn lịch soundcheck.';
-                performerContactInput?.focus();
-            }
-
-            // Check song title
-            if (!hasError && (!perfSongTitleInput || perfSongTitleInput.value.trim().length < 2)) {
-                hasError = true;
-                errorMsg = 'Vui lòng nhập tên bài hát bạn đăng ký biểu diễn giao lưu.';
-                perfSongTitleInput?.focus();
+                const resolvedPerfSong = (perfSongTitleInput?.value || '').trim()
+                    || (songTitleInput?.value || '').trim();
+                if (!hasError && resolvedPerfSong.length < 2) {
+                    hasError = true;
+                    errorMsg = 'Vui lòng nhập tên bài hát bạn đăng ký biểu diễn giao lưu.';
+                    perfSongTitleInput?.focus();
+                }
             }
 
             return { hasError, errorMsg };

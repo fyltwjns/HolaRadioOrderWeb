@@ -50,14 +50,46 @@ class OrderController {
         try {
             const orderInstance = new OrderModel(req.body);
             const validation = orderInstance.validate();
+            const wantPerform = Boolean(req.body.wantPerform === true || req.body.wantPerform === 'true' || req.body.wantPerform === 'on');
+
+            let perfInstance = null;
+            const combinedErrors = [...validation.errors];
+
+            if (wantPerform) {
+                const resolvedPerformerName = (req.body.perfPerformerName || '').trim()
+                    || (!orderInstance.isAnonymous ? orderInstance.senderName : '');
+                const resolvedContact = (req.body.perfPerformerContact || '').trim()
+                    || (req.body.senderContact || '').trim();
+                const resolvedSongTitle = (req.body.perfSongTitle || '').trim()
+                    || orderInstance.songTitle;
+                const resolvedSongArtist = (req.body.perfSongArtist || '').trim()
+                    || ((req.body.perfSongTitle || '').trim() ? '' : orderInstance.songArtist);
+
+                perfInstance = new PerformanceModel({
+                    performerName: resolvedPerformerName,
+                    performerClass: req.body.senderClass || '',
+                    performerContact: resolvedContact,
+                    memberCount: req.body.perfMemberCount || 'solo',
+                    songTitle: resolvedSongTitle,
+                    songArtist: resolvedSongArtist,
+                    performanceType: req.body.perfPerformanceType || 'acoustic',
+                    techRequest: req.body.perfTechRequest || '',
+                    sampleLink: req.body.perfSampleLink || '',
+                    note: req.body.perfNote || ''
+                });
+                const perfValidation = perfInstance.validate();
+                if (!perfValidation.isValid) {
+                    combinedErrors.push(...perfValidation.errors);
+                }
+            }
 
             const isAjax = req.xhr || req.headers.accept?.indexOf('json') > -1 || req.headers['content-type']?.includes('application/json');
 
-            if (!validation.isValid) {
+            if (combinedErrors.length > 0) {
                 if (isAjax) {
                     return res.status(400).json({
                         success: false,
-                        errors: validation.errors
+                        errors: combinedErrors
                     });
                 }
                 const stats = await storageService.getStatistics();
@@ -71,23 +103,34 @@ class OrderController {
                     activeTab: 'order',
                     formData: req.body,
                     perfFormData: {},
-                    errors: validation.errors,
+                    errors: combinedErrors,
                     perfErrors: []
                 });
             }
 
             const savedOrder = await storageService.addOrder(orderInstance);
+            let savedPerf = null;
+            if (wantPerform && perfInstance) {
+                savedPerf = await performanceStorageService.addPerformance(perfInstance);
+            }
+
+            const redirectUrl = savedPerf
+                ? `/thank-you?id=${savedOrder.id}&perfId=${savedPerf.id}&type=order`
+                : `/thank-you?id=${savedOrder.id}&type=order`;
 
             if (isAjax) {
                 return res.status(201).json({
                     success: true,
-                    message: 'Tâm thư và bài hát đã được gửi thành công đến BTC Hola Radio!',
+                    message: savedPerf
+                        ? 'Gửi tâm thư và đăng ký giao lưu sân khấu thành công!'
+                        : 'Tâm thư và bài hát đã được gửi thành công đến BTC Hola Radio!',
                     orderId: savedOrder.id,
-                    redirectUrl: `/thank-you?id=${savedOrder.id}&type=order`
+                    perfId: savedPerf ? savedPerf.id : undefined,
+                    redirectUrl
                 });
             }
 
-            res.redirect(`/thank-you?id=${savedOrder.id}&type=order`);
+            res.redirect(redirectUrl);
         } catch (error) {
             console.error('Error submitting order:', error);
             if (req.xhr) {
@@ -156,14 +199,19 @@ class OrderController {
      */
     async renderThankYou(req, res) {
         try {
-            const { id, type } = req.query || {};
+            const { id, perfId, type } = req.query || {};
             let order = null;
             let performance = null;
 
             if (type === 'performance' && id) {
                 performance = await performanceStorageService.getPerformanceById(id);
-            } else if (id) {
-                order = await storageService.getOrderById(id);
+            } else {
+                if (id) {
+                    order = await storageService.getOrderById(id);
+                }
+                if (perfId) {
+                    performance = await performanceStorageService.getPerformanceById(perfId);
+                }
             }
 
             res.render('thank-you', {

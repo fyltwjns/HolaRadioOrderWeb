@@ -2043,3 +2043,18 @@ a {
     background: #d8ece2;
     color: var(--raw-pine-800);
 }
+
+.perf-toggle-box {
+    margin-bottom: 0;
+}
+
+.perf-optional-panel {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(35, 26, 24, 0.08);
+    animation: fadeInTab 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.perf-mini-textarea {
+    min-height: 82px;
+}

@@ -151,6 +151,43 @@
                     </div>
                 <% } %>
 
+                <% if (performance) { %>
+                    <div class="submitted-summary-box">
+                        <h3 class="summary-box-title">Tiết mục giao lưu sân khấu đã đăng ký</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <span class="summary-label">Người / Nhóm diễn:</span>
+                                <span class="summary-val highlight"><%= performance.performerName %></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Số điện thoại / Zalo:</span>
+                                <span class="summary-val"><%= performance.performerContact %></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Bài hát đăng ký:</span>
+                                <span class="summary-val song-name"><%= performance.songTitle %> <%= performance.songArtist ? `(${performance.songArtist})` : '' %></span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Hình thức:</span>
+                                <span class="summary-val"><%= getPerformanceTypeLabel(performance.performanceType) %></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-reminder-box reminder-soundcheck">
+                        <div class="reminder-icon-wrap" aria-hidden="true">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <div class="reminder-text">
+                            <h4>Lưu ý Soundcheck tiết mục lúc 18h30 - Ngày 23/12!</h4>
+                            <p>Vui lòng có mặt tại <strong>Sân KTX B - C lúc 18h30</strong> để cùng ban kỹ thuật test micro và chỉnh âm thanh nhé.</p>
+                        </div>
+                    </div>
+                <% } %>
+
                 <!-- Lời nhắc về đêm nhạc theo kịch bản -->
                 <div class="event-reminder-box">
                     <div class="reminder-icon-wrap" aria-hidden="true">
@@ -169,7 +206,7 @@
 
                 <div class="thank-you-actions">
                     <a href="/" class="btn-primary-glow">Về Trang Chủ</a>
-                    <a href="/?tab=performance#order-form" class="btn-secondary-outline">Đăng Ký Tiết Mục Giao Lưu Sân Khấu</a>
+                    <a href="/#order-form" class="btn-secondary-outline">Gửi Thêm Tâm Thư / Giao Lưu</a>
                 </div>
             <% } %>
 

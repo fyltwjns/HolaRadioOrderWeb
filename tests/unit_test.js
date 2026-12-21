@@ -101,7 +101,44 @@ async function runTests() {
     await performanceStorageService.deletePerformance(savedPerf.id);
     console.log('Deleted test performance cleanly.');
 
-    // 5. Test Express controllers rendering
+    // 5. Test combined Order + Optional Performance submission inside submitOrder
+    console.log('\n[5] Testing combined Order + Optional Performance submission:');
+    let combinedPayload = null;
+    await orderController.submitOrder(
+        {
+            body: {
+                isAnonymous: false,
+                senderName: 'Trần Văn Test',
+                senderClass: 'P205 KTX B',
+                senderContact: '0912345678',
+                recipientTeacher: 'Phòng 205 KTX B',
+                letterContent: 'Chúc cả phòng mùa Giáng Sinh an lành và thi cuối kỳ thật tốt!',
+                allowBroadcast: 'true',
+                songTitle: 'Snowman',
+                wantPerform: 'true',
+                perfPerformerContact: '0912345678',
+                perfPerformanceType: 'acoustic'
+            },
+            xhr: true,
+            headers: { accept: 'application/json' }
+        },
+        {
+            status: () => ({
+                json: (data) => {
+                    combinedPayload = data;
+                    console.log('Combined submit status success:', data.success, 'orderId:', data.orderId, 'perfId:', data.perfId);
+                }
+            })
+        }
+    );
+    if (!combinedPayload || !combinedPayload.orderId || !combinedPayload.perfId) {
+        throw new Error('Combined Order + Optional Performance submission failed');
+    }
+    await storageService.deleteOrder(combinedPayload.orderId);
+    await performanceStorageService.deletePerformance(combinedPayload.perfId);
+    console.log('Cleaned up combined test records.');
+
+    // 6. Test Express controllers rendering
     console.log('\n[5] Testing Controller rendering:');
     let renderedIndex = false;
     await orderController.renderIndex(
