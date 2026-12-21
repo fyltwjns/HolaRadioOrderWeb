@@ -11,20 +11,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const perfPerformerNameInput = document.getElementById('perfPerformerName');
     const perfPerformerContactInput = document.getElementById('perfPerformerContact');
     const perfSongTitleInput = document.getElementById('perfSongTitle');
-    const senderContactInput = document.getElementById('senderContact');
     const submitBtn = document.getElementById('submitBtn');
 
     function syncPerformanceToggle() {
         if (!wantPerformCheck || !perfFieldsPanel) return;
         const checked = wantPerformCheck.checked;
         perfFieldsPanel.style.display = checked ? 'block' : 'none';
-
-        if (checked && perfPerformerContactInput && !perfPerformerContactInput.value.trim() && senderContactInput) {
-            const topContact = senderContactInput.value.trim();
-            if (topContact.length >= 8) {
-                perfPerformerContactInput.value = topContact;
-            }
-        }
 
         if (submitBtn) {
             const btnText = submitBtn.querySelector('.btn-text');
@@ -233,8 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     perfPerformerNameInput?.focus();
                 }
 
-                const resolvedPerfContact = (perfPerformerContactInput?.value || '').trim()
-                    || (senderContactInput?.value || '').trim();
+                const resolvedPerfContact = (perfPerformerContactInput?.value || '').trim();
                 if (!hasError && resolvedPerfContact.length < 8) {
                     hasError = true;
                     errorMsg = 'Vui lòng nhập số điện thoại hoặc Zalo để BTC hẹn giờ soundcheck.';

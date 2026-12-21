@@ -19,7 +19,9 @@ class OrderModel {
         this.recipientTeacher = (data.recipientTeacher || data.recipient || '').trim(); // Tên người nhận lời chúc (bạn bè, người thương, gia đình...)
         this.letterTitle = (data.letterTitle || '').trim(); // Tiêu đề bức thư
         this.letterContent = (data.letterContent || '').trim(); // Nội dung tâm thư
-        this.allowBroadcast = Boolean(data.allowBroadcast === true || data.allowBroadcast === 'true' || data.allowBroadcast === 'on'); // MC được đọc trên sân khấu
+        this.allowBroadcast = data.allowBroadcast === undefined
+            ? true
+            : Boolean(data.allowBroadcast === true || data.allowBroadcast === 'true' || data.allowBroadcast === 'on'); // MC được đọc trên sân khấu
         
         // Song Order for the Band (Order bài hát cho Ban nhạc của Câu lạc bộ Nghệ thuật)
         this.songTitle = (data.songTitle || '').trim(); // Tên bài hát order

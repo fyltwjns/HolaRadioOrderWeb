@@ -2,7 +2,6 @@
     <div class="container form-container">
         <div class="form-header">
             <h2 class="form-title">Gửi Tâm Thư &amp; Order Bài Hát</h2>
-            <p class="form-subtitle">Hãy để những giai điệu mùa đông thay lời chúc ấm áp gửi tới bạn bè, người thương và gia đình trong đêm Giáng Sinh.</p>
         </div>
 
         <% if (locals.errors && errors.length > 0) { %>
@@ -87,19 +86,6 @@
                             />
                         </div>
                     </div>
-
-                    <div class="form-group mt-3">
-                        <label for="senderContact" class="form-label">Số điện thoại hoặc Email <span class="optional-tag">(Không bắt buộc)</span></label>
-                        <input 
-                            type="text" 
-                            id="senderContact" 
-                            name="senderContact" 
-                            class="form-input" 
-                            placeholder="Để BTC liên hệ tặng quà mini game Giáng Sinh hoặc trà ấm (Bảo mật tuyệt đối)"
-                            value="<%= (locals.formData && formData.senderContact) ? formData.senderContact : '' %>"
-                            autocomplete="tel"
-                        />
-                    </div>
                 </div>
             </div>
 
@@ -160,22 +146,6 @@
                             aria-required="true"
                             placeholder="Chia sẻ những kỷ niệm KTX đáng nhớ, lời chúc Giáng Sinh ấm áp, hoặc tâm sự gửi tới bạn bè, người thương, gia đình..."
                         ><%= (locals.formData && formData.letterContent) ? formData.letterContent : '' %></textarea>
-                    </div>
-
-                    <div class="broadcast-checkbox-box mt-3">
-                        <label class="custom-checkbox-container" for="allowBroadcast">
-                            <input 
-                                type="checkbox" 
-                                id="allowBroadcast" 
-                                name="allowBroadcast" 
-                                value="true" 
-                                checked
-                            />
-                            <span class="checkmark"></span>
-                            <span class="checkbox-label-text">
-                                <strong>Đồng ý để MC đọc bức thư này trên sân khấu KTX B-C</strong> trong đêm nhạc Giáng Sinh (Sẽ tạo bất ngờ thật ấm áp cho người nhận).
-                            </span>
-                        </label>
                     </div>
                 </div>
             </div>
@@ -259,18 +229,6 @@
                             class="form-input" 
                             placeholder="Ví dụ: Giai điệu nhắc mình nhớ mùa Noel đầu tiên cùng hội bạn ở Hòa Lạc..."
                             value="<%= (locals.formData && formData.songMeaning) ? formData.songMeaning : '' %>"
-                        />
-                    </div>
-
-                    <div class="form-group mt-3">
-                        <label for="bandNote" class="form-label">Lời nhắn riêng gửi Ban nhạc CLB Nghệ Thuật KTX B,C</label>
-                        <input 
-                            type="text" 
-                            id="bandNote" 
-                            name="bandNote" 
-                            class="form-input" 
-                            placeholder="Ví dụ: Mong ban nhạc chơi acoustic du dương, điệp khúc mời mọi người cùng vỗ tay nhé!"
-                            value="<%= (locals.formData && formData.bandNote) ? formData.bandNote : '' %>"
                         />
                     </div>
                 </div>
