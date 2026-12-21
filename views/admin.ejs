@@ -22,8 +22,8 @@
                     </svg>
                     <span>Về Web</span>
                 </a>
-                <span class="admin-title">BẢNG ĐIỀU HÀNH BAN TỔ CHỨC & MC</span>
-                <span class="admin-event-badge">Hola Radio • Noel 23/12</span>
+                <span class="admin-title">BẢNG ĐIỀU HÀNH BAN TỔ CHỨC &amp; MC</span>
+                <span class="admin-event-meta">Số 2 · Noel 23/12</span>
             </div>
             <div class="admin-actions-bar">
                 <button type="button" onclick="window.print()" class="btn-sm btn-outline">
@@ -160,7 +160,7 @@
                                     <div>
                                         <h4 class="sender-name">
                                             <%= perf.performerName %>
-                                            <span class="member-count-pill"><%= perf.memberCount === 'solo' ? 'Solo' : (perf.memberCount === 'duo' ? 'Song/Tam ca' : 'Band/Nhóm') %></span>
+                                            <span class="meta-inline-label">· <%= perf.memberCount === 'solo' ? 'Solo' : (perf.memberCount === 'duo' ? 'Song/Tam ca' : 'Band/Nhóm') %></span>
                                         </h4>
                                         <span class="sender-meta">
                                             <%= perf.performerClass ? `${perf.performerClass} • ` : '' %>
@@ -360,7 +360,7 @@
                                         <h4 class="sender-name">
                                             <%= order.senderName %>
                                             <% if (order.isAnonymous) { %>
-                                                <span class="anonymous-pill">Ẩn danh</span>
+                                                <span class="meta-inline-label">· Ẩn danh</span>
                                             <% } %>
                                         </h4>
                                         <span class="sender-meta">
