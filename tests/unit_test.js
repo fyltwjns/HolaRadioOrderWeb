@@ -224,6 +224,52 @@ async function runTests() {
         }
     );
 
+    // 7. Test Admin Auth Middleware & Password 9876
+    console.log('\n[7] Testing Admin Auth (Password 9876 & Signed Cookie):');
+    const appConfig = require('../src/config/appConfig');
+    if (appConfig.adminSecret !== '9876' && !process.env.ADMIN_SECRET) {
+        throw new Error(`Expected default adminSecret to be "9876", got "${appConfig.adminSecret}"`);
+    }
+    const adminAuth = require('../src/middlewares/adminAuth');
+    if (!adminAuth.verifyAdminPassword(appConfig.adminSecret)) {
+        throw new Error('Expected configured admin password to verify cleanly');
+    }
+    if (adminAuth.verifyAdminPassword('wrong-pass')) {
+        throw new Error('Expected wrong password to fail verification');
+    }
+
+    const token = adminAuth.createAdminToken();
+    if (!adminAuth.verifyAdminToken(token)) {
+        throw new Error('Expected signed admin token to verify cleanly');
+    }
+    if (adminAuth.verifyAdminToken(token + 'tampered')) {
+        throw new Error('Expected tampered token to fail verification');
+    }
+
+    let unauthRedirect = null;
+    adminAuth.requireAdminAuth(
+        { headers: {}, method: 'GET', originalUrl: '/admin?tab=orders', xhr: false },
+        {
+            redirect: (url) => { unauthRedirect = url; },
+            status: () => ({ json: () => {} })
+        },
+        () => { throw new Error('Unauthenticated request should not pass requireAdminAuth'); }
+    );
+    if (!unauthRedirect || !unauthRedirect.startsWith('/admin/login')) {
+        throw new Error(`Expected unauthenticated request redirect to /admin/login, got ${unauthRedirect}`);
+    }
+
+    let passedAuth = false;
+    adminAuth.requireAdminAuth(
+        { headers: { cookie: `hola_admin_auth=${encodeURIComponent(token)}` }, method: 'GET', originalUrl: '/admin' },
+        { redirect: () => { throw new Error('Authenticated request should not redirect'); } },
+        () => { passedAuth = true; }
+    );
+    if (!passedAuth) {
+        throw new Error('Expected valid cookie to pass requireAdminAuth');
+    }
+    console.log('Admin Auth verification & protection passed cleanly.');
+
     console.log('\n=======================================');
     console.log('🎉 ALL APPLICATION TESTS PASSED 100%! 🎉');
     console.log('=======================================');

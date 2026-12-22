@@ -2066,3 +2066,106 @@ a {
 .unified-section + .unified-section {
     margin-top: 22px;
 }
+
+/* ==========================================================================
+   ADMIN LOGIN GATE
+   ========================================================================== */
+.page-admin-login {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.admin-login-shell {
+    width: 100%;
+    max-width: 440px;
+}
+
+.admin-login-card {
+    background: var(--glass-surface-strong);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 36px 32px 28px;
+}
+
+.admin-login-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.admin-login-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.admin-login-meta {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+}
+
+.admin-login-title {
+    font-family: var(--font-heading);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0 0 8px;
+}
+
+.admin-login-subtitle {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin: 0 0 22px;
+}
+
+.admin-login-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(155, 29, 38, 0.1);
+    border: 1px solid rgba(155, 29, 38, 0.28);
+    color: var(--raw-crimson-800);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.admin-login-form .form-group {
+    margin-bottom: 18px;
+}
+
+.admin-login-submit {
+    width: 100%;
+    justify-content: center;
+}
+
+.admin-login-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--glass-hairline);
+    text-align: center;
+}
+
+.admin-login-back {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.admin-login-back:hover {
+    color: var(--primary);
+}

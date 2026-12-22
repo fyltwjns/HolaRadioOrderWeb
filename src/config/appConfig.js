@@ -18,7 +18,7 @@ const appConfig = {
     nodeEnv: process.env.NODE_ENV || 'development',
     dataPath: defaultDataPath,
     isVercel,
-    adminSecret: process.env.ADMIN_SECRET || 'holaradio2012'
+    adminSecret: process.env.ADMIN_SECRET || '9876'
 };
 
 module.exports = appConfig;

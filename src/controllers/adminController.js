@@ -3,8 +3,61 @@ const performanceStorageService = require('../services/performanceStorageService
 const { exportOrdersToCSV, exportPerformancesToCSV } = require('../utils/exportHelper');
 const { formatDateVN, getStatusBadge, getPerformanceStatusBadge, getPerformanceTypeLabel } = require('../utils/helpers');
 const appConfig = require('../config/appConfig');
+const {
+    verifyAdminPassword,
+    isAdminAuthenticated,
+    setAdminCookie,
+    clearAdminCookie,
+    sanitizeAdminRedirect
+} = require('../middlewares/adminAuth');
 
 class AdminController {
+    /**
+     * Render admin login form
+     */
+    renderLogin(req, res) {
+        res.set?.('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+        const nextUrl = sanitizeAdminRedirect(req.query?.redirect);
+        if (isAdminAuthenticated(req)) {
+            return res.redirect(nextUrl);
+        }
+        return res.render('admin-login', {
+            pageTitle: 'Đăng Nhập Quản Trị - Hola Radio Số 2',
+            config: appConfig,
+            redirectTo: nextUrl,
+            error: null
+        });
+    }
+
+    /**
+     * Authenticate admin user and issue signed session cookie
+     */
+    login(req, res) {
+        res.set?.('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+        const password = typeof req.body?.password === 'string' ? req.body.password.trim() : '';
+        const nextUrl = sanitizeAdminRedirect(req.body?.redirect || req.query?.redirect);
+
+        if (!verifyAdminPassword(password)) {
+            return res.status(401).render('admin-login', {
+                pageTitle: 'Đăng Nhập Quản Trị - Hola Radio Số 2',
+                config: appConfig,
+                redirectTo: nextUrl,
+                error: 'Mật khẩu không chính xác. Vui lòng thử lại.'
+            });
+        }
+
+        setAdminCookie(req, res);
+        return res.redirect(nextUrl);
+    }
+
+    /**
+     * Clear admin authentication cookie
+     */
+    logout(req, res) {
+        clearAdminCookie(req, res);
+        return res.redirect('/admin/login');
+    }
+
     /**
      * Render the admin management dashboard for MC & Ban tổ chức
      */

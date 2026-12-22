@@ -1,6 +1,15 @@
 const express = require('express');
 const router = express.Router();
 const adminController = require('../controllers/adminController');
+const { requireAdminAuth } = require('../middlewares/adminAuth');
+
+// Public Admin Authentication Routes
+router.get('/login', (req, res) => adminController.renderLogin(req, res));
+router.post('/login', (req, res) => adminController.login(req, res));
+router.post('/logout', (req, res) => adminController.logout(req, res));
+
+// Protect all dashboard, mutation, and CSV export endpoints
+router.use(requireAdminAuth);
 
 // Admin / MC Dashboard
 router.get('/', (req, res) => adminController.renderAdmin(req, res));
