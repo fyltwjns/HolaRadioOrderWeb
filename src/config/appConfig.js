@@ -2,9 +2,27 @@ const path = require('path');
 require('dotenv').config();
 
 const isVercel = Boolean(process.env.VERCEL);
-const defaultDataPath = isVercel 
-    ? path.join('/tmp', 'orders.json') 
+const redisRestUrl = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '')
+    .trim()
+    .replace(/\/+$/, '');
+const redisRestToken = (process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '').trim();
+const hasRemoteStore = Boolean(redisRestUrl && redisRestToken);
+
+const defaultDataPath = isVercel
+    ? path.join('/tmp', 'orders.json')
     : path.join(__dirname, '../../data/orders.json');
+
+const defaultPerfDataPath = isVercel
+    ? path.join('/tmp', 'performances.json')
+    : path.join(__dirname, '../../data/performances.json');
+
+const storageDriver = hasRemoteStore
+    ? 'upstash-redis'
+    : (isVercel ? 'vercel-ephemeral-tmp' : 'local-file');
+
+if (storageDriver === 'vercel-ephemeral-tmp') {
+    console.warn('[Hola Radio] Warning: Running on Vercel without UPSTASH_REDIS_REST_URL/TOKEN or KV_REST_API_URL/TOKEN. Submissions use ephemeral /tmp storage.');
+}
 
 const appConfig = {
     appName: 'Hola Radio • Số 2: Giáng Sinh Ấm Áp',
@@ -17,7 +35,12 @@ const appConfig = {
     port: process.env.PORT || 3000,
     nodeEnv: process.env.NODE_ENV || 'development',
     dataPath: defaultDataPath,
+    perfDataPath: defaultPerfDataPath,
     isVercel,
+    redisRestUrl,
+    redisRestToken,
+    hasRemoteStore,
+    storageDriver,
     adminSecret: process.env.ADMIN_SECRET || '9876'
 };
 

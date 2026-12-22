@@ -63,6 +63,12 @@
     </header>
 
     <main class="container admin-main">
+        <% if (config && config.isVercel && !config.hasRemoteStore) { %>
+            <div class="admin-storage-warning" role="alert">
+                <strong>Lưu ý lưu trữ tạm (/tmp):</strong> Hệ thống chưa nối <strong>Upstash Redis</strong> trên Vercel nên đơn có thể mất khi container tắt hoặc redeploy. Hãy mở <em>Vercel Project → Storage → Upstash Redis</em> (hoặc đặt biến <code>UPSTASH_REDIS_REST_URL</code> &amp; <code>UPSTASH_REDIS_REST_TOKEN</code>) để giữ đơn vĩnh viễn.
+            </div>
+        <% } %>
+
         <!-- Top Section Mode Switcher -->
         <div class="admin-tab-nav">
             <a href="/admin?tab=orders" class="admin-tab-link <%= activeTab !== 'performances' ? 'active' : '' %>">

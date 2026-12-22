@@ -1,123 +1,44 @@
-const fs = require('fs').promises;
-const fsSync = require('fs');
 const path = require('path');
 const appConfig = require('../config/appConfig');
 const OrderModel = require('../models/orderModel');
+const JsonCollectionStore = require('./jsonCollectionStore');
 
 class StorageService {
     constructor() {
-        this.filePath = appConfig.dataPath;
-        this.initStorage();
+        this.store = new JsonCollectionStore({
+            Model: OrderModel,
+            filePath: appConfig.dataPath,
+            seedPath: path.join(__dirname, '../../data/orders.json'),
+            redisKey: 'hola_radio:orders',
+            redisUrl: appConfig.redisRestUrl,
+            redisToken: appConfig.redisRestToken
+        });
+        this.filePath = this.store.filePath;
     }
 
-    /**
-     * Ensure the storage directory and file exist (clean production state)
-     */
-    initStorage() {
-        try {
-            const dir = path.dirname(this.filePath);
-            if (!fsSync.existsSync(dir)) {
-                fsSync.mkdirSync(dir, { recursive: true });
-            }
-
-            if (!fsSync.existsSync(this.filePath)) {
-                const seedPath = path.join(__dirname, '../../data/orders.json');
-                let initialData = '[]';
-                if (fsSync.existsSync(seedPath)) {
-                    initialData = fsSync.readFileSync(seedPath, 'utf-8');
-                }
-                fsSync.writeFileSync(this.filePath, initialData, 'utf-8');
-            }
-        } catch (err) {
-            console.error('Error initializing storage:', err);
-        }
-    }
-
-    /**
-     * Get all orders
-     * @returns {Promise<OrderModel[]>}
-     */
     async getAllOrders() {
-        try {
-            const data = await fs.readFile(this.filePath, 'utf-8');
-            const parsed = JSON.parse(data);
-            return parsed.map(item => new OrderModel(item)).reverse(); // Latest first
-        } catch (error) {
-            console.error('Error reading orders from file:', error);
-            return [];
-        }
+        return this.store.getAll();
     }
 
-    /**
-     * Get order by ID
-     * @param {string} id 
-     * @returns {Promise<OrderModel|null>}
-     */
     async getOrderById(id) {
-        const orders = await this.getAllOrders();
-        return orders.find(o => o.id === id) || null;
+        return this.store.getById(id);
     }
 
-    /**
-     * Add a new order
-     * @param {OrderModel} order 
-     * @returns {Promise<OrderModel>}
-     */
     async addOrder(orderData) {
-        const order = new OrderModel(orderData);
-        const orders = await this.getAllOrders();
-        // Since getAllOrders returns reversed, restore original chronological order before saving
-        const chronological = orders.reverse();
-        chronological.push(order);
-
-        await fs.writeFile(this.filePath, JSON.stringify(chronological, null, 2), 'utf-8');
-        return order;
+        return this.store.add(orderData);
     }
 
-    /**
-     * Update order status or notes
-     * @param {string} id 
-     * @param {Object} updates 
-     * @returns {Promise<OrderModel|null>}
-     */
     async updateOrder(id, updates = {}) {
-        const orders = await this.getAllOrders();
-        const chronological = orders.reverse();
-        const index = chronological.findIndex(o => o.id === id);
-
-        if (index === -1) {
-            return null;
-        }
-
-        const existing = chronological[index];
-        if (updates.status !== undefined) existing.status = updates.status;
-        if (updates.notes !== undefined) existing.notes = updates.notes;
-
-        await fs.writeFile(this.filePath, JSON.stringify(chronological, null, 2), 'utf-8');
-        return existing;
+        return this.store.update(id, (existing) => {
+            if (updates.status !== undefined) existing.status = updates.status;
+            if (updates.notes !== undefined) existing.notes = updates.notes;
+        });
     }
 
-    /**
-     * Delete an order
-     * @param {string} id 
-     * @returns {Promise<boolean>}
-     */
     async deleteOrder(id) {
-        const orders = await this.getAllOrders();
-        const chronological = orders.reverse();
-        const filtered = chronological.filter(o => o.id !== id);
-
-        if (filtered.length === chronological.length) {
-            return false;
-        }
-
-        await fs.writeFile(this.filePath, JSON.stringify(filtered, null, 2), 'utf-8');
-        return true;
+        return this.store.delete(id);
     }
 
-    /**
-     * Get statistics summary
-     */
     async getStatistics() {
         const orders = await this.getAllOrders();
         return {

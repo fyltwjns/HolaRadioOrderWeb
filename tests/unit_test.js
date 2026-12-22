@@ -283,6 +283,95 @@ async function runTests() {
     }
     console.log('Timezone UTC+7 formatting passed cleanly:', vnMorning, '|', vnRollover);
 
+    // 9. Test JsonCollectionStore (Upstash Redis REST driver + Concurrent File Lock)
+    console.log('\n[9] Testing Persistent Store (Upstash Redis REST + Concurrent Lock):');
+    const JsonCollectionStore = require('../src/services/jsonCollectionStore');
+    const fakeRedisHash = {};
+    const mockFetch = async (_url, opts) => {
+        const cmd = JSON.parse(opts.body);
+        const [op, _key, field, value] = cmd;
+        if (op === 'HSET') {
+            const isNew = !(field in fakeRedisHash);
+            fakeRedisHash[field] = value;
+            return { ok: true, json: async () => ({ result: isNew ? 1 : 0 }) };
+        }
+        if (op === 'HGET') {
+            return { ok: true, json: async () => ({ result: fakeRedisHash[field] ?? null }) };
+        }
+        if (op === 'HGETALL') {
+            // Alternate flat array format to test parser robustness
+            const flat = [];
+            for (const [k, v] of Object.entries(fakeRedisHash)) {
+                flat.push(k, v);
+            }
+            return { ok: true, json: async () => ({ result: flat }) };
+        }
+        if (op === 'HDEL') {
+            const existed = field in fakeRedisHash;
+            delete fakeRedisHash[field];
+            return { ok: true, json: async () => ({ result: existed ? 1 : 0 }) };
+        }
+        throw new Error(`Unexpected Redis op: ${op}`);
+    };
+
+    const redisStore = new JsonCollectionStore({
+        Model: OrderModel,
+        redisKey: 'test:orders',
+        redisUrl: 'https://example.upstash.io/',
+        redisToken: 'test-token',
+        fetchImpl: mockFetch
+    });
+    if (redisStore.driver !== 'upstash-redis') {
+        throw new Error(`Expected upstash-redis driver, got ${redisStore.driver}`);
+    }
+
+    const r1 = await redisStore.add({
+        senderName: 'Bạn A',
+        recipientTeacher: 'Phòng 101',
+        letterContent: 'Lời chúc số 1 gửi tới phòng 101 nhân dịp Giáng Sinh!',
+        songTitle: 'Last Christmas',
+        createdAt: '2026-12-22T07:00:00.000Z'
+    });
+    const r2 = await redisStore.add({
+        senderName: 'Bạn B',
+        recipientTeacher: 'Phòng 102',
+        letterContent: 'Lời chúc số 2 gửi tới phòng 102 nhân dịp Giáng Sinh!',
+        songTitle: 'Snowman',
+        createdAt: '2026-12-22T07:10:00.000Z'
+    });
+    const allRedis = await redisStore.getAll();
+    if (allRedis.length !== 2 || allRedis[0].id !== r2.id || allRedis[1].id !== r1.id) {
+        throw new Error('Expected Redis store getAll to return 2 items sorted newest first');
+    }
+    const updatedRedis = await redisStore.update(r1.id, (item) => {
+        item.status = 'selected';
+    });
+    if (!updatedRedis || updatedRedis.status !== 'selected') {
+        throw new Error('Expected Redis store update to persist status');
+    }
+    const deletedRedis = await redisStore.delete(r2.id);
+    if (!deletedRedis || (await redisStore.getAll()).length !== 1) {
+        throw new Error('Expected Redis store delete to remove item cleanly');
+    }
+
+    // Concurrent local file adds should preserve all items without clobbering
+    const [c1, c2, c3] = await Promise.all([
+        storageService.addOrder({ isAnonymous: true, recipientTeacher: 'P1', letterContent: 'Chúc Giáng Sinh an lành số một!', songTitle: 'Snowman' }),
+        storageService.addOrder({ isAnonymous: true, recipientTeacher: 'P2', letterContent: 'Chúc Giáng Sinh an lành số hai!', songTitle: 'Snowman' }),
+        storageService.addOrder({ isAnonymous: true, recipientTeacher: 'P3', letterContent: 'Chúc Giáng Sinh an lành số ba!', songTitle: 'Snowman' })
+    ]);
+    const afterConcurrent = await storageService.getAllOrders();
+    const preservedAll = [c1.id, c2.id, c3.id].every(id => afterConcurrent.some(o => o.id === id));
+    await Promise.all([
+        storageService.deleteOrder(c1.id),
+        storageService.deleteOrder(c2.id),
+        storageService.deleteOrder(c3.id)
+    ]);
+    if (!preservedAll) {
+        throw new Error('Concurrent local file adds lost an order!');
+    }
+    console.log('Persistent store (Upstash Redis + concurrent local file lock) passed cleanly.');
+
     console.log('\n=======================================');
     console.log('🎉 ALL APPLICATION TESTS PASSED 100%! 🎉');
     console.log('=======================================');

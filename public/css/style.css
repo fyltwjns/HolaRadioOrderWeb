@@ -2169,3 +2169,21 @@ a {
 .admin-login-back:hover {
     color: var(--primary);
 }
+
+.admin-storage-warning {
+    background: rgba(180, 83, 9, 0.12);
+    border: 1px solid rgba(180, 83, 9, 0.3);
+    color: #7c2d12;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.admin-storage-warning code {
+    background: rgba(255, 255, 255, 0.65);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-size: 0.84em;
+}
