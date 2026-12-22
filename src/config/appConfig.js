@@ -6,7 +6,8 @@ const redisRestUrl = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_
     .trim()
     .replace(/\/+$/, '');
 const redisRestToken = (process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '').trim();
-const hasRemoteStore = Boolean(redisRestUrl && redisRestToken);
+const blobReadWriteToken = (process.env.BLOB_READ_WRITE_TOKEN || '').trim();
+const hasRemoteStore = Boolean((redisRestUrl && redisRestToken) || blobReadWriteToken);
 
 const defaultDataPath = isVercel
     ? path.join('/tmp', 'orders.json')
@@ -16,12 +17,12 @@ const defaultPerfDataPath = isVercel
     ? path.join('/tmp', 'performances.json')
     : path.join(__dirname, '../../data/performances.json');
 
-const storageDriver = hasRemoteStore
+const storageDriver = (redisRestUrl && redisRestToken)
     ? 'upstash-redis'
-    : (isVercel ? 'vercel-ephemeral-tmp' : 'local-file');
+    : (blobReadWriteToken ? 'vercel-blob' : (isVercel ? 'vercel-ephemeral-tmp' : 'local-file'));
 
 if (storageDriver === 'vercel-ephemeral-tmp') {
-    console.warn('[Hola Radio] Warning: Running on Vercel without UPSTASH_REDIS_REST_URL/TOKEN or KV_REST_API_URL/TOKEN. Submissions use ephemeral /tmp storage.');
+    console.warn('[Hola Radio] Warning: Running on Vercel without BLOB_READ_WRITE_TOKEN or UPSTASH_REDIS_REST_URL/TOKEN. Submissions use ephemeral /tmp storage.');
 }
 
 const appConfig = {
@@ -39,6 +40,7 @@ const appConfig = {
     isVercel,
     redisRestUrl,
     redisRestToken,
+    blobReadWriteToken,
     hasRemoteStore,
     storageDriver,
     adminSecret: process.env.ADMIN_SECRET || '9876'

@@ -23,8 +23,10 @@ class OrderController {
     async renderIndex(req, res) {
         try {
             res.set?.('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-            const stats = await storageService.getStatistics();
-            const perfStats = await performanceStorageService.getStatistics();
+            const [stats, perfStats] = await Promise.all([
+                storageService.getPublicSummary(),
+                performanceStorageService.getPublicSummary()
+            ]);
 
             res.render('index', {
                 pageTitle: `${appConfig.appName} - Gửi Tâm Thư & Đăng Ký Giao Lưu Âm Nhạc`,
@@ -237,8 +239,10 @@ class OrderController {
     async getStats(req, res) {
         try {
             res.set?.('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-            const stats = await storageService.getStatistics();
-            const perfStats = await performanceStorageService.getStatistics();
+            const [stats, perfStats] = await Promise.all([
+                storageService.getPublicSummary(),
+                performanceStorageService.getPublicSummary()
+            ]);
             res.json({ orders: stats, performances: perfStats });
         } catch (error) {
             res.status(500).json({ error: 'Failed to fetch stats' });

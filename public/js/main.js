@@ -26,8 +26,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    refreshLiveStats();
-    window.addEventListener('pageshow', refreshLiveStats);
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+            refreshLiveStats();
+        }
+    });
 
     // ==========================================
     // 1. Optional Stage Performance Toggle

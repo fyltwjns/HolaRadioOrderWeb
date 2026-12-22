@@ -11,7 +11,9 @@ class StorageService {
             seedPath: path.join(__dirname, '../../data/orders.json'),
             redisKey: 'hola_radio:orders',
             redisUrl: appConfig.redisRestUrl,
-            redisToken: appConfig.redisRestToken
+            redisToken: appConfig.redisRestToken,
+            blobPrefix: 'orders/',
+            blobToken: appConfig.blobReadWriteToken
         });
         this.filePath = this.store.filePath;
     }
@@ -37,6 +39,12 @@ class StorageService {
 
     async deleteOrder(id) {
         return this.store.delete(id);
+    }
+
+    async getPublicSummary() {
+        return {
+            total: await this.store.getCount()
+        };
     }
 
     async getStatistics() {

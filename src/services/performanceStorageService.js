@@ -11,7 +11,9 @@ class PerformanceStorageService {
             seedPath: path.join(__dirname, '../../data/performances.json'),
             redisKey: 'hola_radio:performances',
             redisUrl: appConfig.redisRestUrl,
-            redisToken: appConfig.redisRestToken
+            redisToken: appConfig.redisRestToken,
+            blobPrefix: 'performances/',
+            blobToken: appConfig.blobReadWriteToken
         });
         this.filePath = this.store.filePath;
     }
@@ -38,6 +40,12 @@ class PerformanceStorageService {
 
     async deletePerformance(id) {
         return this.store.delete(id);
+    }
+
+    async getPublicSummary() {
+        return {
+            total: await this.store.getCount()
+        };
     }
 
     async getStatistics() {

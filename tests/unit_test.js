@@ -372,6 +372,89 @@ async function runTests() {
     }
     console.log('Persistent store (Upstash Redis + concurrent local file lock) passed cleanly.');
 
+    // 10. Test JsonCollectionStore (Vercel Private Blob driver)
+    console.log('\n[10] Testing Persistent Store (Vercel Private Blob driver):');
+    const fakeBlobs = new Map();
+    let getCalls = 0;
+    const mockBlobClient = {
+        put: async (pathname, body, opts) => {
+            if (opts.access !== 'private' || !opts.allowOverwrite || opts.addRandomSuffix !== false) {
+                throw new Error('Expected private overwrite put options');
+            }
+            const uploadedAt = new Date().toISOString();
+            const etag = `etag-${Date.now()}-${Math.random()}`;
+            fakeBlobs.set(pathname, { pathname, body, uploadedAt, etag });
+            return { pathname, uploadedAt, etag };
+        },
+        get: async (pathname, opts) => {
+            if (opts.access !== 'private' || opts.useCache !== false) {
+                throw new Error('Expected private get with useCache: false');
+            }
+            getCalls++;
+            const entry = fakeBlobs.get(pathname);
+            if (!entry) return null;
+            return { statusCode: 200, stream: new Response(entry.body).body };
+        },
+        list: async ({ prefix = '' }) => {
+            const blobs = [];
+            for (const entry of fakeBlobs.values()) {
+                if (entry.pathname.startsWith(prefix)) {
+                    blobs.push({ pathname: entry.pathname, uploadedAt: entry.uploadedAt, etag: entry.etag });
+                }
+            }
+            return { blobs, hasMore: false };
+        },
+        del: async (pathname) => {
+            fakeBlobs.delete(pathname);
+        }
+    };
+
+    const blobStore = new JsonCollectionStore({
+        Model: OrderModel,
+        blobPrefix: 'orders/',
+        blobToken: 'vercel_blob_rw_test_token',
+        blobClient: mockBlobClient
+    });
+    if (blobStore.driver !== 'vercel-blob') {
+        throw new Error(`Expected vercel-blob driver, got ${blobStore.driver}`);
+    }
+
+    const b1 = await blobStore.add({
+        senderName: 'Sinh viên Blob 1',
+        recipientTeacher: 'KTX B',
+        letterContent: 'Lời chúc lưu bền vững trên Vercel Private Blob số 1!',
+        songTitle: 'Last Christmas',
+        createdAt: '2026-12-22T08:00:00.000Z'
+    });
+    const b2 = await blobStore.add({
+        senderName: 'Sinh viên Blob 2',
+        recipientTeacher: 'KTX C',
+        letterContent: 'Lời chúc lưu bền vững trên Vercel Private Blob số 2!',
+        songTitle: 'Snowman',
+        createdAt: '2026-12-22T08:15:00.000Z'
+    });
+    if (await blobStore.getCount() !== 2) {
+        throw new Error('Expected blobStore.getCount() to equal 2 without calling get()');
+    }
+    if (getCalls !== 0) {
+        throw new Error(`Expected 0 blob get() calls for getCount(), got ${getCalls}`);
+    }
+    const allBlobs = await blobStore.getAll();
+    if (allBlobs.length !== 2 || allBlobs[0].id !== b2.id || allBlobs[1].id !== b1.id) {
+        throw new Error('Expected blobStore.getAll() to return 2 sorted items');
+    }
+    const updatedBlob = await blobStore.update(b1.id, (item) => {
+        item.status = 'selected';
+    });
+    if (!updatedBlob || updatedBlob.status !== 'selected') {
+        throw new Error('Expected blobStore.update() to persist updated status');
+    }
+    const deletedBlob = await blobStore.delete(b2.id);
+    if (!deletedBlob || (await blobStore.getCount()) !== 1) {
+        throw new Error('Expected blobStore.delete() to remove blob cleanly');
+    }
+    console.log('Vercel Private Blob store passed cleanly.');
+
     console.log('\n=======================================');
     console.log('🎉 ALL APPLICATION TESTS PASSED 100%! 🎉');
     console.log('=======================================');

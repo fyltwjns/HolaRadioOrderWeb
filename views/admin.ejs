@@ -65,7 +65,7 @@
     <main class="container admin-main">
         <% if (config && config.isVercel && !config.hasRemoteStore) { %>
             <div class="admin-storage-warning" role="alert">
-                <strong>Lưu ý lưu trữ tạm (/tmp):</strong> Hệ thống chưa nối <strong>Upstash Redis</strong> trên Vercel nên đơn có thể mất khi container tắt hoặc redeploy. Hãy mở <em>Vercel Project → Storage → Upstash Redis</em> (hoặc đặt biến <code>UPSTASH_REDIS_REST_URL</code> &amp; <code>UPSTASH_REDIS_REST_TOKEN</code>) để giữ đơn vĩnh viễn.
+                <strong>Lưu ý lưu trữ tạm (/tmp):</strong> Hệ thống chưa nối <strong>Vercel Blob / Upstash Redis</strong> nên đơn có thể mất khi container tắt hoặc redeploy. Hãy nối Blob (<code>BLOB_READ_WRITE_TOKEN</code>) hoặc Redis để giữ đơn vĩnh viễn.
             </div>
         <% } %>
 
