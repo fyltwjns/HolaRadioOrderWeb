@@ -1,6 +1,7 @@
 /**
  * Helper to export orders to CSV with UTF-8 BOM for Microsoft Excel compatibility
  */
+const { formatDateVN } = require('./helpers');
 
 function escapeCSV(text) {
     if (!text) return '""';
@@ -30,7 +31,7 @@ function exportOrdersToCSV(orders) {
 
     const rows = orders.map(order => [
         escapeCSV(order.id),
-        escapeCSV(order.createdAt),
+        escapeCSV(formatDateVN(order.createdAt)),
         escapeCSV(order.isAnonymous ? 'Ẩn danh' : 'Hiện tên'),
         escapeCSV(order.senderName),
         escapeCSV(order.senderClass),
@@ -73,7 +74,7 @@ function exportPerformancesToCSV(performances) {
 
     const rows = performances.map(p => [
         escapeCSV(p.id),
-        escapeCSV(p.createdAt),
+        escapeCSV(formatDateVN(p.createdAt)),
         escapeCSV(p.performerName),
         escapeCSV(p.performerClass),
         escapeCSV(p.performerContact),

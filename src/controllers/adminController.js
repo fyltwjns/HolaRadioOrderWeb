@@ -1,7 +1,7 @@
 const storageService = require('../services/storageService');
 const performanceStorageService = require('../services/performanceStorageService');
 const { exportOrdersToCSV, exportPerformancesToCSV } = require('../utils/exportHelper');
-const { formatDateVN, getStatusBadge, getPerformanceStatusBadge, getPerformanceTypeLabel } = require('../utils/helpers');
+const { formatDateVN, getVNDateSlug, getStatusBadge, getPerformanceStatusBadge, getPerformanceTypeLabel } = require('../utils/helpers');
 const appConfig = require('../config/appConfig');
 const {
     verifyAdminPassword,
@@ -207,7 +207,7 @@ class AdminController {
         try {
             const orders = await storageService.getAllOrders();
             const csv = exportOrdersToCSV(orders);
-            const filename = `HolaRadio_TamThu_GiangSinh_Noel_${new Date().toISOString().slice(0, 10)}.csv`;
+            const filename = `HolaRadio_TamThu_GiangSinh_Noel_${getVNDateSlug()}.csv`;
 
             res.setHeader('Content-Type', 'text/csv; charset=utf-8');
             res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
@@ -225,7 +225,7 @@ class AdminController {
         try {
             const list = await performanceStorageService.getAllPerformances();
             const csv = exportPerformancesToCSV(list);
-            const filename = `HolaRadio_DangKy_GiaoLuu_SanKhau_${new Date().toISOString().slice(0, 10)}.csv`;
+            const filename = `HolaRadio_DangKy_GiaoLuu_SanKhau_${getVNDateSlug()}.csv`;
 
             res.setHeader('Content-Type', 'text/csv; charset=utf-8');
             res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);

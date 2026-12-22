@@ -270,6 +270,19 @@ async function runTests() {
     }
     console.log('Admin Auth verification & protection passed cleanly.');
 
+    // 8. Test Vietnam Timezone (UTC+7) formatting regardless of server TZ
+    console.log('\n[8] Testing formatDateVN timezone (Asia/Ho_Chi_Minh UTC+7):');
+    const { formatDateVN } = require('../src/utils/helpers');
+    const vnMorning = formatDateVN('2026-12-22T07:36:00.000Z');
+    const vnRollover = formatDateVN('2026-12-22T18:15:00.000Z');
+    if (vnMorning !== '14:36 - 22/12/2026') {
+        throw new Error(`Expected 07:36Z to format as "14:36 - 22/12/2026", got "${vnMorning}"`);
+    }
+    if (vnRollover !== '01:15 - 23/12/2026') {
+        throw new Error(`Expected 18:15Z to format as "01:15 - 23/12/2026", got "${vnRollover}"`);
+    }
+    console.log('Timezone UTC+7 formatting passed cleanly:', vnMorning, '|', vnRollover);
+
     console.log('\n=======================================');
     console.log('🎉 ALL APPLICATION TESTS PASSED 100%! 🎉');
     console.log('=======================================');

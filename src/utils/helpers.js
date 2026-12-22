@@ -2,24 +2,40 @@
  * Helper utility functions
  */
 
+const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
+
 /**
- * Format ISO date string into readable Vietnamese format
+ * Format ISO date string into readable Vietnamese format (always UTC+7 / Asia/Ho_Chi_Minh)
  * @param {string} isoString 
  * @returns {string}
  */
 function formatDateVN(isoString) {
     if (!isoString) return '';
     try {
-        const date = new Date(isoString);
-        const hours = String(date.getHours()).padStart(2, '0');
-        const minutes = String(date.getMinutes()).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const year = date.getFullYear();
+        const parsed = new Date(isoString);
+        if (Number.isNaN(parsed.getTime())) {
+            return String(isoString);
+        }
+        const vnDate = new Date(parsed.getTime() + VN_OFFSET_MS);
+        const hours = String(vnDate.getUTCHours()).padStart(2, '0');
+        const minutes = String(vnDate.getUTCMinutes()).padStart(2, '0');
+        const day = String(vnDate.getUTCDate()).padStart(2, '0');
+        const month = String(vnDate.getUTCMonth() + 1).padStart(2, '0');
+        const year = vnDate.getUTCFullYear();
         return `${hours}:${minutes} - ${day}/${month}/${year}`;
     } catch (e) {
         return isoString;
     }
+}
+
+/**
+ * Get YYYY-MM-DD date string in Vietnam timezone (UTC+7)
+ * @param {Date} date
+ * @returns {string}
+ */
+function getVNDateSlug(date = new Date()) {
+    const vnDate = new Date(date.getTime() + VN_OFFSET_MS);
+    return vnDate.toISOString().slice(0, 10);
 }
 
 /**
@@ -82,6 +98,7 @@ function getPerformanceTypeLabel(type) {
 
 module.exports = {
     formatDateVN,
+    getVNDateSlug,
     getStatusBadge,
     getPerformanceStatusBadge,
     getPerformanceTypeLabel
